@@ -1,5 +1,5 @@
 /* ============================================================
-   AYC IT HEALTHCARE TECHNOLOGIES — router and product demos
+   AYC IT HEALTHCARE — router and product demos
 
    The site is one document. Each <section class="sheet"> is a
    page; the hash selects which one is on, and the label block
@@ -24,7 +24,7 @@
   'use strict';
 
   var CONTACT = {
-    email:     'contact@ayc.it.com',
+    email:     'contact@aycit.org',
     hours:     'Mon–Fri, 9:00–6:00 · Sat, 10:00–2:00',
     serving:   'Los Angeles County · Orange County · Coachella Valley'
   };
@@ -97,7 +97,7 @@
 
     lbTitle.textContent = SECTIONS[name].title;
     lbNo.textContent    = SECTIONS[name].no;
-    document.title      = 'AYC IT Healthcare Technologies — ' + SECTIONS[name].doc;
+    document.title      = 'AYC IT Healthcare — ' + SECTIONS[name].doc;
 
     navEl.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');

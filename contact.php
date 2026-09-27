@@ -1,6 +1,6 @@
 <?php
 /* ============================================================
-   Partner enquiry handler for ayc.it.com
+   Partner enquiry handler for aycit.org
 
    The form posts here; this mails the enquiry to the address in
    $TO and answers with JSON. site.js falls back to a mailto:
@@ -10,8 +10,8 @@
    To change where enquiries land, edit $TO below.
    ============================================================ */
 
-$TO      = 'contact@ayc.it.com';
-$FROM    = 'contact@ayc.it.com';   /* must be on this domain or SPF/DKIM will fail */
+$TO      = 'contact@aycit.org';
+$FROM    = 'contact@aycit.org';   /* must be on this domain or SPF/DKIM will fail */
 $SUBJECT = 'AYC IT enquiry';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -21,6 +21,12 @@ function fail($msg, $code = 400) {
     http_response_code($code);
     echo json_encode(array('ok' => false, 'error' => $msg));
     exit;
+}
+
+/* Preview lock: only signed-in visitors may use the form. */
+require __DIR__ . '/_auth.php';
+if (!preview_user()) {
+    fail('Please sign in.', 401);
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
