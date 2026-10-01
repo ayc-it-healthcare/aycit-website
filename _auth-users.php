@@ -23,6 +23,7 @@ $PREVIEW_USERS = array(
     'investors'  => '$2y$12$REDACTED',
     'cofounders' => '$2y$12$REDACTED',
     'legal'      => '$2y$12$REDACTED',
+    'intern'     => '$2y$12$REDACTED',
 );
 
 /* How long a sign-in lasts before asking again. */
