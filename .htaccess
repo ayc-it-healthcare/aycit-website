@@ -16,21 +16,6 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
-
-  # ---- Preview lock ----------------------------------------
-  # Every request goes through gate.php, which shows the
-  # sign-in screen or serves the file. Only the lock screen's
-  # own logo, favicon, the form handler and robots.txt skip it.
-  # To remove the lock at launch, set PREVIEW_LOCK to false in
-  # _auth-users.php (the gate then serves everything openly).
-  RewriteRule ^(gate\.php|contact\.php|robots\.txt|assets/favicon\.png|assets/ayc-mark\.png)$ - [L]
-  RewriteRule ^ gate.php [L]
-</IfModule>
-
-# Nothing may be read directly without going through the gate,
-# even if mod_rewrite is unavailable: fail closed.
-<IfModule !mod_rewrite.c>
-  Require all denied
 </IfModule>
 
 # ---- Compression -------------------------------------------
@@ -66,11 +51,3 @@ DirectoryIndex index.html
 <FilesMatch "\.(bak|docx|md|log)$">
   Require all denied
 </FilesMatch>
-<FilesMatch "^_">
-  Require all denied
-</FilesMatch>
-
-# ---- Keep the preview out of search engines ----------------
-<IfModule mod_headers.c>
-  Header always set X-Robots-Tag "noindex, nofollow"
-</IfModule>

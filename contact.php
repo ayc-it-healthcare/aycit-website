@@ -23,12 +23,6 @@ function fail($msg, $code = 400) {
     exit;
 }
 
-/* Preview lock: only signed-in visitors may use the form. */
-require __DIR__ . '/_auth.php';
-if (!preview_user()) {
-    fail('Please sign in.', 401);
-}
-
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     fail('Method not allowed.', 405);
 }
