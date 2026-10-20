@@ -92,6 +92,15 @@
   $('#refNo').textContent  = 'Ref ' + String(now.getFullYear()).slice(2) + '-' +
                              String(Math.floor(Math.random() * 899) + 100);
 
+  /* Meridian refill dates count forward from today, so the demo never
+     shows a due date that has already passed. data-due is the days of
+     supply left. */
+  $$('[data-due]').forEach(function(el){
+    var d = new Date(now);
+    d.setDate(d.getDate() + Number(el.getAttribute('data-due')));
+    el.textContent = d.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'});
+  });
+
   /* ============================================================
      SHEET ROUTER
      ============================================================ */
@@ -164,6 +173,27 @@
       }
     } else {
       landAt = a.getAttribute('data-at');
+    }
+  });
+
+  /* A link to the sheet that is already on leaves the hash as it is, so
+     no hashchange fires: the mobile menu would stay open over the page
+     and nothing would move. Show the sheet again instead. The skip link
+     focuses the current sheet's heading; routed, "#main" would open the
+     overview. */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a || a.hasAttribute('data-at') || a.hasAttribute('data-jump')) return;
+    if(a.classList.contains('skip')){
+      e.preventDefault();
+      var h = $('.sheet.on h1');
+      if(h){ h.setAttribute('tabindex', '-1'); h.focus(); }
+      return;
+    }
+    var name = a.getAttribute('href').slice(1);
+    if(name === (location.hash.replace('#', '') || 'home')){
+      e.preventDefault();
+      show(name);
     }
   });
 
@@ -387,15 +417,32 @@
   var zipForm = $('#zipForm'),
       zipOut  = $('#zipOut');
 
+  /* The visitor's own text goes in as text, never as markup. */
+  function say(cls, before, bold, after){
+    zipOut.className = 'check-out on ' + cls;
+    zipOut.textContent = before;
+    if(!bold) return;
+    var b = document.createElement('b');
+    b.textContent = bold;
+    zipOut.appendChild(b);
+    zipOut.appendChild(document.createTextNode(after));
+  }
+
   if(zipForm){
     zipForm.addEventListener('submit', function(e){
       e.preventDefault();
-      var q = $('#z-city').value.trim().toLowerCase();
-      zipOut.className = 'check-out on';
+      var typed = $('#z-city').value.trim();
+      /* "Long Beach, CA", "long beach california" and stray dots all
+         count as "long beach" */
+      var q = typed.toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim()
+                   .replace(/(\s(ca|calif|california|usa|us))+$/, '');
 
       if(!q){
-        zipOut.classList.add('no');
-        zipOut.textContent = 'Enter a city name and we will check it against the four zones.';
+        say('no', 'Enter a city name and we will check it against the four zones.');
+        return;
+      }
+      if(/^\d{5}(-\d{4})?$/.test(q)){
+        say('no', 'Enter the city name rather than a ZIP code — for example Long Beach, Anaheim, Irvine or Indio.');
         return;
       }
 
@@ -405,16 +452,12 @@
       });
 
       if(hit){
-        zipOut.classList.add('yes');
         /* lower-case only the first letter — "Same-day by 7 PM" must keep its PM */
         var eta = hit.eta.charAt(0).toLowerCase() + hit.eta.slice(1);
-        zipOut.innerHTML = 'Yes — we deliver there. <b>' + hit.name + '</b>, ' +
-          eta + '. A licensed technician brings it to the door.';
+        say('yes', 'Yes — we deliver there. ', hit.name, ', ' + eta + '. A licensed technician brings it to the door.');
       } else {
-        zipOut.classList.add('no');
-        zipOut.innerHTML = 'Not yet. <b>' + $('#z-city').value.trim() +
-          '</b> is outside the four current zones — tell us and we will add it to the ' +
-          'waiting list. Zones open where pharmacies ask for them.';
+        say('no', 'Not yet. ', typed, ' is outside the four current zones — tell us and we will add it to the ' +
+          'waiting list. Zones open where pharmacies ask for them.');
       }
     });
   }

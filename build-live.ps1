@@ -1,0 +1,71 @@
+<# ============================================================
+   Builds the live deploy of the aycit.org site.
+
+     powershell -ExecutionPolicy Bypass -File build-live.ps1
+
+   Writes ..\aycit-deploy-YYYYMMDD.zip. Upload it into the aycit.org
+   document root (the folder that holds the live index.html) in
+   cPanel File Manager and Extract, overwriting the files there.
+
+   The deploy differs from the files in this folder in two ways:
+     - index.html loads style.css, site.js and analytics.js with a
+       ?v= build stamp. The root .htaccess lets browsers keep CSS
+       and JS for 7 days, so without the stamp a returning visitor
+       gets the new page with last week's stylesheet and router.
+     - sitemap.xml gets today's date as its lastmod
+   serve.mjs and the two build scripts stay out.
+
+   Entries are written with forward slashes. Compress-Archive in
+   Windows PowerShell 5.1 writes backslashes, which cPanel's
+   extractor turns into file names like "assets\favicon.png".
+   ============================================================ #>
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+
+$src   = $PSScriptRoot
+$now   = Get-Date
+$zip   = Join-Path (Split-Path $src -Parent) ("aycit-deploy-" + $now.ToString('yyyyMMdd') + ".zip")
+$ver   = $now.ToString('yyyyMMddHHmm')
+$utf8  = New-Object System.Text.UTF8Encoding($false)
+
+# ---- index.html, with cache-busting stamps ----------------------
+$html = [IO.File]::ReadAllText((Join-Path $src 'index.html'), $utf8)
+foreach ($needle in 'href="style.css"', 'src="site.js"', 'src="analytics.js"') {
+  if (-not $html.Contains($needle)) { throw "index.html no longer contains $needle - update build-live.ps1" }
+}
+$html = $html.Replace('href="style.css"',  "href=`"style.css?v=$ver`"")
+$html = $html.Replace('src="site.js"',     "src=`"site.js?v=$ver`"")
+$html = $html.Replace('src="analytics.js"', "src=`"analytics.js?v=$ver`"")
+
+# ---- sitemap.xml, dated today -------------------------------------
+$sitemap = [IO.File]::ReadAllText((Join-Path $src 'sitemap.xml'), $utf8)
+if ($sitemap -notmatch '<lastmod>[^<]*</lastmod>') { throw 'sitemap.xml has no <lastmod> - update build-live.ps1' }
+$sitemap = $sitemap -replace '<lastmod>[^<]*</lastmod>', ('<lastmod>' + $now.ToString('yyyy-MM-dd') + '</lastmod>')
+
+# ---- zip ---------------------------------------------------------
+if (Test-Path $zip) { Remove-Item $zip }
+$fs = [IO.File]::Open($zip, [IO.FileMode]::CreateNew)
+$archive = New-Object System.IO.Compression.ZipArchive($fs, [System.IO.Compression.ZipArchiveMode]::Create)
+
+function Add-Text($name, $text) {
+  $w = New-Object IO.StreamWriter($archive.CreateEntry($name).Open(), $utf8)
+  $w.Write($text.Replace("`r`n", "`n"))
+  $w.Dispose()
+}
+function Add-File($name, $path) {
+  [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $path, $name) | Out-Null
+}
+
+try {
+  Add-Text 'index.html'  $html
+  Add-Text 'sitemap.xml' $sitemap
+  foreach ($f in '.htaccess', 'robots.txt', 'style.css', 'site.js', 'analytics.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
+  Get-ChildItem (Join-Path $src 'assets') -File | ForEach-Object { Add-File ('assets/' + $_.Name) $_.FullName }
+} finally {
+  $archive.Dispose()
+  $fs.Dispose()
+}
+
+Write-Host "Built $zip"
+Write-Host 'Upload it into the aycit.org document root in cPanel File Manager, then Extract and overwrite.'

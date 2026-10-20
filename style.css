@@ -560,7 +560,10 @@ footer{border-top:1px solid var(--rule);margin-top:8px}
 .svc-go:hover{color:var(--teal-d);text-decoration:underline}
 
 #pharm-gap,#pharm-coverage{scroll-margin-top:66px}
+/* header (66px) plus the sticky practice bar, which wraps to more lines as the window narrows */
 #demo-wf,#demo-db,#demo-ai{scroll-margin-top:122px}
+@media(max-width:1000px){#demo-wf,#demo-db,#demo-ai{scroll-margin-top:170px}}
+@media(max-width:560px){#demo-wf,#demo-db,#demo-ai{scroll-margin-top:200px}}
 
 /* ---------- contact: interest checkboxes ---------- */
 .checks{border:0;padding:0;margin:0 0 17px;min-width:0}

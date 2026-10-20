@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <title>AYC IT Healthcare — Software and data for healthcare</title>
 <meta name="description" content="AYC IT Healthcare builds websites, patient apps, workflow automation, analytics dashboards and analytics intelligence for hospitals, clinics, dental practices, therapists and pharmacies.">
 <meta name="theme-color" content="#2D5D55">
 
+<link rel="canonical" href="https://aycit.org/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://aycit.org/">
 <meta property="og:title" content="AYC IT Healthcare">
 <meta property="og:description" content="Software and data for every part of healthcare: websites and apps, workflow automation, analytics dashboards and analytics intelligence.">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202610201020">
 </head>
 <body>
 
@@ -145,9 +146,9 @@
 
     <div class="stats pillars">
       <a class="stat" href="#services"><div class="stat-n">Websites &amp; apps</div><div class="stat-l">What patients see:<br>booking, forms, refills</div></a>
-      <a class="stat" href="#demos"><div class="stat-n">Workflow automation</div><div class="stat-l">The busywork, done<br>without the phone calls</div></a>
-      <a class="stat" href="#demos"><div class="stat-n">Analytics dashboards</div><div class="stat-l">Every number that matters,<br>on one live screen</div></a>
-      <a class="stat" href="#demos"><div class="stat-n">Analytics intelligence</div><div class="stat-l">Forecasts and risk flags<br>before the problem lands</div></a>
+      <a class="stat" href="#demos" data-at="demo-wf"><div class="stat-n">Workflow automation</div><div class="stat-l">The busywork, done<br>without the phone calls</div></a>
+      <a class="stat" href="#demos" data-at="demo-db"><div class="stat-n">Analytics dashboards</div><div class="stat-l">Every number that matters,<br>on one live screen</div></a>
+      <a class="stat" href="#demos" data-at="demo-ai"><div class="stat-n">Analytics intelligence</div><div class="stat-l">Forecasts and risk flags<br>before the problem lands</div></a>
     </div>
   </div>
 
@@ -909,11 +910,12 @@
             <div class="panel">
               <h4 style="font-size:17px;margin-bottom:6px">Upcoming Refills</h4>
               <div class="upcoming">
-                <div class="up-row"><div><div class="nm">Atorvastatin</div><div class="sub">Due Sep 8, 2026</div></div><span class="pill bad">6 left</span></div>
-                <div class="up-row"><div><div class="nm">Omeprazole</div><div class="sub">Due Sep 20, 2026</div></div><span class="pill warn">14 left</span></div>
-                <div class="up-row"><div><div class="nm">Lisinopril</div><div class="sub">Due Sep 14, 2026</div></div><span class="pill warn">18 left</span></div>
-                <div class="up-row"><div><div class="nm">Levothyroxine</div><div class="sub">Due Sep 28, 2026</div></div><span class="pill">27 left</span></div>
-                <div class="up-row"><div><div class="nm">Metformin</div><div class="sub">Due Oct 2, 2026</div></div><span class="pill">42 left</span></div>
+                <!-- data-due = days of supply left (Metformin is taken twice a day); site.js dates them from today -->
+                <div class="up-row"><div><div class="nm">Atorvastatin</div><div class="sub">Due <span data-due="6">Oct 26, 2026</span></div></div><span class="pill bad">6 left</span></div>
+                <div class="up-row"><div><div class="nm">Omeprazole</div><div class="sub">Due <span data-due="14">Nov 3, 2026</span></div></div><span class="pill warn">14 left</span></div>
+                <div class="up-row"><div><div class="nm">Lisinopril</div><div class="sub">Due <span data-due="18">Nov 7, 2026</span></div></div><span class="pill warn">18 left</span></div>
+                <div class="up-row"><div><div class="nm">Metformin</div><div class="sub">Due <span data-due="21">Nov 10, 2026</span></div></div><span class="pill">42 left</span></div>
+                <div class="up-row"><div><div class="nm">Levothyroxine</div><div class="sub">Due <span data-due="27">Nov 16, 2026</span></div></div><span class="pill">27 left</span></div>
               </div>
             </div>
           </div>
@@ -945,7 +947,7 @@
             <div class="refill-main">
               <div class="refill-title"><span class="nm">Atorvastatin</span><span class="dose-mg">20 mg</span>
                 <span class="tag-low">Low stock</span></div>
-              <div class="refill-meta">Cholesterol &nbsp;·&nbsp; <b>6</b> pills remaining &nbsp;·&nbsp; Refill by Sep 8, 2026</div>
+              <div class="refill-meta">Cholesterol &nbsp;·&nbsp; <b>6</b> pills remaining &nbsp;·&nbsp; Refill by <span data-due="6">Oct 26, 2026</span></div>
               <div class="bar"><span style="background:var(--coral-ink)"></span></div>
             </div>
             <button class="btn btn-amber" data-refill-btn>Request Refill</button>
@@ -955,7 +957,7 @@
             <span class="rx-ico" style="background:#FBE7F0;color:var(--m2)"><svg aria-hidden="true"><use href="#i-pill"/></svg></span>
             <div class="refill-main">
               <div class="refill-title"><span class="nm">Omeprazole</span><span class="dose-mg">20 mg</span></div>
-              <div class="refill-meta">Acid Reflux &nbsp;·&nbsp; <b>14</b> pills remaining &nbsp;·&nbsp; Refill by Sep 20, 2026</div>
+              <div class="refill-meta">Acid Reflux &nbsp;·&nbsp; <b>14</b> pills remaining &nbsp;·&nbsp; Refill by <span data-due="14">Nov 3, 2026</span></div>
               <div class="bar"><span style="background:var(--m5)"></span></div>
             </div>
             <button class="btn" data-refill-btn>Request Refill</button>
@@ -965,7 +967,7 @@
             <span class="rx-ico" style="background:var(--teal-l);color:var(--m3)"><svg aria-hidden="true"><use href="#i-pill"/></svg></span>
             <div class="refill-main">
               <div class="refill-title"><span class="nm">Lisinopril</span><span class="dose-mg">10 mg</span></div>
-              <div class="refill-meta">Blood Pressure &nbsp;·&nbsp; <b>18</b> pills remaining &nbsp;·&nbsp; Refill by Sep 14, 2026</div>
+              <div class="refill-meta">Blood Pressure &nbsp;·&nbsp; <b>18</b> pills remaining &nbsp;·&nbsp; Refill by <span data-due="18">Nov 7, 2026</span></div>
               <div class="bar"><span style="background:var(--m5)"></span></div>
             </div>
             <button class="btn" data-refill-btn>Request Refill</button>
@@ -975,7 +977,7 @@
             <span class="rx-ico" style="background:#E4EEFB;color:var(--m1)"><svg aria-hidden="true"><use href="#i-pill"/></svg></span>
             <div class="refill-main">
               <div class="refill-title"><span class="nm">Levothyroxine</span><span class="dose-mg">50 mcg</span></div>
-              <div class="refill-meta">Hypothyroidism &nbsp;·&nbsp; <b>27</b> pills remaining &nbsp;·&nbsp; Refill by Sep 28, 2026</div>
+              <div class="refill-meta">Hypothyroidism &nbsp;·&nbsp; <b>27</b> pills remaining &nbsp;·&nbsp; Refill by <span data-due="27">Nov 16, 2026</span></div>
               <div class="bar"><span style="background:var(--go)"></span></div>
             </div>
             <button class="btn" data-refill-btn>Request Refill</button>
@@ -985,7 +987,7 @@
             <span class="rx-ico" style="background:#EFE9FB;color:var(--m4)"><svg aria-hidden="true"><use href="#i-pill"/></svg></span>
             <div class="refill-main">
               <div class="refill-title"><span class="nm">Metformin</span><span class="dose-mg">500 mg</span></div>
-              <div class="refill-meta">Type 2 Diabetes &nbsp;·&nbsp; <b>42</b> pills remaining &nbsp;·&nbsp; Refill by Oct 2, 2026</div>
+              <div class="refill-meta">Type 2 Diabetes &nbsp;·&nbsp; <b>42</b> pills remaining &nbsp;·&nbsp; Refill by <span data-due="21">Nov 10, 2026</span></div>
               <div class="bar"><span style="background:var(--go)"></span></div>
             </div>
             <button class="btn" data-refill-btn>Request Refill</button>
@@ -1247,7 +1249,7 @@
   </div>
 </footer>
 
-<script src="site.js"></script>
-<script src="analytics.js"></script>
+<script src="site.js?v=202610201020"></script>
+<script src="analytics.js?v=202610201020"></script>
 </body>
 </html>
