@@ -12,6 +12,13 @@
    state in the page and talk to no server. The enquiry form is
    the one exception: it posts to contact.php.
 
+   The automation, dashboard and intelligence demos on #demos
+   live in analytics.js, which loads after this file.
+
+   Old links keep working: #gap and #coverage were pages of the
+   pharmacy-only site and now open the matching block on the
+   pharmacy page (see ALIASES).
+
    To change the contact details, edit CONTACT below. That is
    the only place they are defined.
 
@@ -26,16 +33,24 @@
   var CONTACT = {
     email:     'contact@aycit.org',
     hours:     'Mon–Fri, 9:00–6:00 · Sat, 10:00–2:00',
-    serving:   'Los Angeles County · Orange County · Coachella Valley'
+    /* TODO: confirm with founders — where software clients can be served from */
+    serving:   'Software and analytics: remote, wherever you are · Pharmacy delivery: Los Angeles County, Orange County, Coachella Valley'
   };
 
   var SECTIONS = {
-    home:     {title:'OVERVIEW', no:'Rx-001', doc:'Pharmacy delivery and software'},
-    gap:      {title:'THE GAP',  no:'Rx-002', doc:'The Gap'},
-    services: {title:'SERVICES', no:'Rx-003', doc:'Services'},
-    meridian: {title:'MERIDIAN', no:'Rx-004', doc:'Meridian'},
-    coverage: {title:'COVERAGE', no:'Rx-005', doc:'Coverage'},
-    partner:  {title:'PARTNER',  no:'Rx-006', doc:'Partner'}
+    home:       {title:'OVERVIEW',   no:'AYC-001', doc:'Software and data for healthcare'},
+    services:   {title:'SERVICES',   no:'AYC-002', doc:'Services'},
+    industries: {title:'INDUSTRIES', no:'AYC-003', doc:'Industries'},
+    demos:      {title:'LIVE DEMOS', no:'AYC-004', doc:'Live demos'},
+    pharmacy:   {title:'PHARMACY',   no:'Rx-005',  doc:'Pharmacy'},
+    meridian:   {title:'MERIDIAN',   no:'Rx-006',  doc:'Meridian'},
+    partner:    {title:'CONTACT',    no:'AYC-007', doc:'Contact'}
+  };
+
+  /* hash -> [sheet, id of the block to land on] */
+  var ALIASES = {
+    gap:      ['pharmacy', 'pharm-gap'],
+    coverage: ['pharmacy', 'pharm-coverage']
   };
 
   var $  = function(s, r){ return (r || document).querySelector(s); };
@@ -81,8 +96,10 @@
      SHEET ROUTER
      ============================================================ */
   var io = null;
+  var landAt = null;   /* block to scroll to once the sheet is on */
 
   function show(name){
+    if(ALIASES[name]){ landAt = ALIASES[name][1]; name = ALIASES[name][0]; }
     if(!SECTIONS[name]) name = 'home';
 
     $$('.sheet').forEach(function(s){
@@ -106,7 +123,49 @@
     var sheet = document.getElementById('sheet-' + name);
     bind(sheet);
     focusSheet(sheet);
+
+    if(landAt){
+      var target = document.getElementById(landAt);
+      landAt = null;
+      if(target) land(target);
+    }
   }
+
+  /* Reveal the block first so its entrance offset doesn't shift it
+     after we arrive, and land again once the web fonts have loaded,
+     since the swap changes the height of everything above. */
+  function reveal(target){
+    target.style.transition = 'none';
+    target.classList.add('in');
+    void target.offsetHeight;   /* commit the end state before restoring transitions */
+    target.style.transition = '';
+  }
+
+  function land(target){
+    reveal(target);
+    var go = function(){ target.scrollIntoView({block:'start'}); };
+    go();
+    if(document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(go);
+  }
+
+  /* Links that carry data-at land on one block of their sheet, e.g. a
+     service card's "Try the dashboard demo" opens #demos at Demo B. If
+     the sheet is already on, the hash won't change, so scroll directly. */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[data-at]');
+    if(!a) return;
+    var hash = a.getAttribute('href');
+    if(hash === location.hash){
+      var target = document.getElementById(a.getAttribute('data-at'));
+      if(target){
+        e.preventDefault();
+        reveal(target);
+        target.scrollIntoView({behavior: STATIC ? 'auto' : 'smooth', block:'start'});
+      }
+    } else {
+      landAt = a.getAttribute('data-at');
+    }
+  });
 
   /* Moving between sheets is a navigation, so send focus to the
      new sheet's heading rather than leaving it on the nav link. */
@@ -363,22 +422,27 @@
   /* ============================================================
      PARTNER FORM
      ============================================================ */
+  /* "provider" covers every organization: hospitals, clinics, dental,
+     therapy and pharmacies. contact.php keeps patients labelled
+     "Patient", which the Discord bot relies on to hide their details. */
   var form = $('#partnerForm'),
       sent = $('#sent'),
-      audience = 'pharmacy';
+      audience = 'provider';
 
   function applyAudience(){
     $$('[data-only]').forEach(function(el){
       el.hidden = el.getAttribute('data-only') !== audience;
+      /* disabled controls stay out of the submitted form */
+      $$('input, select, textarea', el).forEach(function(c){ c.disabled = el.hidden; });
     });
-    $$('.seg button').forEach(function(b){
+    $$('button[data-aud]').forEach(function(b){
       var on = b.getAttribute('data-aud') === audience;
       b.classList.toggle('on', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
   }
 
-  $$('.seg button').forEach(function(b){
+  $$('button[data-aud]').forEach(function(b){
     b.addEventListener('click', function(){
       audience = b.getAttribute('data-aud');
       applyAudience();
@@ -405,7 +469,7 @@
   function mailtoFallback(fd){
     var lines = [];
     fd.forEach(function(v, k){
-      if(k !== 'website' && String(v).trim() !== '') lines.push(k + ': ' + v);
+      if(k !== 'website' && String(v).trim() !== '') lines.push(k.replace('[]', '') + ': ' + v);
     });
     return 'mailto:' + CONTACT.email +
            '?subject=' + encodeURIComponent('AYC IT enquiry - ' + (fd.get('name') || '')) +
@@ -430,9 +494,9 @@
     function succeed(){
       restore();
       sent.className = 'sent ok on';
-      sent.textContent = audience === 'pharmacy'
-        ? 'Received. We will call back within one business day and walk you through Meridian.'
-        : 'Received. We will check whether your pharmacy is already an AYC IT partner and let you know.';
+      sent.textContent = audience === 'provider'
+        ? 'Received. We will reply within one business day to set up a walkthrough.'
+        : 'Received. We will check whether your provider or pharmacy already works with AYC IT and let you know.';
       form.reset();
       applyAudience();
     }
@@ -475,12 +539,12 @@
       e.preventDefault();
 
       var required = ['f-name', 'f-email', 'f-city'];
-      if(audience === 'pharmacy') required.unshift('f-pharm');
+      if(audience === 'provider') required.unshift('f-org');
 
       var ok = true, first = null;
 
       /* clear anything hidden by the audience switch */
-      ['f-pharm'].forEach(function(id){
+      ['f-org'].forEach(function(id){
         if(required.indexOf(id) === -1) markError(document.getElementById(id), false);
       });
 

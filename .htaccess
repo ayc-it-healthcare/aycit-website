@@ -1,53 +1,11 @@
-# ============================================================
-# aycit.org — Apache/LiteSpeed config for cPanel shared hosting
-#
-# This file REPLACES the WordPress .htaccess that the host's
-# auto-installer left in public_html. The HTTPS redirect below
-# is what that file was providing, so it has to stay.
-# ============================================================
+# aycit.org/preview - hidden preview build, kept out of search engines.
+# The root .htaccess still applies here (HTTPS redirect, caching,
+# security headers). Do not add RewriteEngine to this file: it would
+# stop the root's HTTPS rule from applying inside this folder.
 
 Options -Indexes
 DirectoryIndex index.html
 
-# ---- Force HTTPS -------------------------------------------
-# Domain moved from ayc.it.com to aycit.org on 2026-09-26. Confirm the
-# SSL certificate for aycit.org is live before relying on this redirect.
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteCond %{HTTPS} !=on
-  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
-</IfModule>
-
-# ---- Compression -------------------------------------------
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript
-  AddOutputFilterByType DEFLATE application/javascript application/json
-  AddOutputFilterByType DEFLATE image/svg+xml
-</IfModule>
-
-# ---- Caching -----------------------------------------------
-# The HTML is the router for the whole site, so it must not be
-# cached or a stale copy keeps serving old sections.
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType text/html              "access plus 0 seconds"
-  ExpiresByType text/css               "access plus 7 days"
-  ExpiresByType application/javascript "access plus 7 days"
-  ExpiresByType image/svg+xml          "access plus 30 days"
-  ExpiresByType image/png              "access plus 30 days"
-  ExpiresByType image/jpeg             "access plus 30 days"
-</IfModule>
-
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|php)$">
-    Header set Cache-Control "no-cache, must-revalidate"
-  </FilesMatch>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set X-Frame-Options "SAMEORIGIN"
+  Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>
-
-# ---- Keep stray files unreachable --------------------------
-<FilesMatch "\.(bak|docx|md|log)$">
-  Require all denied
-</FilesMatch>

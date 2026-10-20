@@ -1,6 +1,6 @@
 <?php
 /* ============================================================
-   Partner enquiry handler for aycit.org
+   Enquiry handler for aycit.org (providers and patients)
 
    The form posts here; this mails the enquiry to the address in
    $TO and answers with JSON. site.js falls back to a mailto:
@@ -34,7 +34,7 @@ if (trim($_POST['website'] ?? '') !== '') {
 }
 
 function field($name, $max = 2000) {
-    $v = isset($_POST[$name]) ? (string) $_POST[$name] : '';
+    $v = isset($_POST[$name]) && !is_array($_POST[$name]) ? (string) $_POST[$name] : '';
     $v = str_replace(array("\r\n", "\r"), "\n", trim($v));
     if (function_exists('mb_substr')) {
         return mb_substr($v, 0, $max, 'UTF-8');
@@ -47,11 +47,26 @@ function headerSafe($v) {
     return trim(preg_replace('/[\r\n\t]+/', ' ', $v));
 }
 
-$audience = field('audience', 20) === 'patient' ? 'patient' : 'pharmacy';
+/* Checkbox groups arrive as an array (name="interest[]"). */
+function listField($name, $maxItems = 10, $max = 60) {
+    $v = isset($_POST[$name]) && is_array($_POST[$name]) ? $_POST[$name] : array();
+    $out = array();
+    foreach (array_slice($v, 0, $maxItems) as $item) {
+        $item = headerSafe((string) $item);
+        if ($item === '') continue;
+        $out[] = function_exists('mb_substr') ? mb_substr($item, 0, $max, 'UTF-8') : substr($item, 0, $max);
+    }
+    return $out ? implode(', ', $out) : '(none ticked)';
+}
+
+/* "provider" is any healthcare organization. Patients must stay labelled
+   "Patient": the Discord bot matches "Audience:  Patient" to post those
+   enquiries without the sender's details. */
+$audience = field('audience', 20) === 'patient' ? 'patient' : 'provider';
 $name     = field('name', 120);
 $email    = field('email', 200);
 $city     = field('city', 120);
-$pharmacy = field('pharmacy', 160);
+$org      = field('organization', 160);
 
 if ($name === '' || $city === '') {
     fail('Please complete the required fields.');
@@ -59,24 +74,25 @@ if ($name === '' || $city === '') {
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     fail('Please enter a valid email address.');
 }
-if ($audience === 'pharmacy' && $pharmacy === '') {
-    fail('Please tell us the pharmacy name.');
+if ($audience === 'provider' && $org === '') {
+    fail("Please tell us the organization's name.");
 }
 
 $lines = array(
-    'Audience:  ' . ($audience === 'patient' ? 'Patient' : 'Pharmacy'),
+    'Audience:  ' . ($audience === 'patient' ? 'Patient' : 'Provider'),
     'Name:      ' . $name,
     'Email:     ' . $email,
     'Phone:     ' . field('phone', 60),
     'City:      ' . $city,
 );
 
-if ($audience === 'pharmacy') {
-    $lines[] = 'Pharmacy:  ' . $pharmacy;
-    $lines[] = 'System:    ' . field('system', 60);
-    $lines[] = 'Interest:  ' . field('interest', 80);
+if ($audience === 'provider') {
+    $lines[] = 'Organization: ' . $org;
+    $lines[] = 'Type:      ' . field('orgtype', 60);
+    $lines[] = 'Systems:   ' . field('system', 200);
+    $lines[] = 'Interests: ' . listField('interest');
 } else {
-    $lines[] = 'Their pharmacy: ' . field('yourpharmacy', 160);
+    $lines[] = 'Their provider: ' . field('yourprovider', 160);
 }
 
 $lines[] = 'Reference: ' . field('ref', 40);
@@ -85,11 +101,12 @@ $lines[] = 'MESSAGE';
 $lines[] = field('message', 5000) !== '' ? field('message', 5000) : '(none)';
 $lines[] = '';
 $lines[] = '--';
-$lines[] = 'Sent from ' . ($_SERVER['HTTP_HOST'] ?? 'the site') . ' at ' . gmdate('Y-m-d H:i:s') . ' UTC';
+/* The path shows whether this came from the live site or /preview/. */
+$lines[] = 'Sent from ' . ($_SERVER['HTTP_HOST'] ?? 'the site') . ($_SERVER['SCRIPT_NAME'] ?? '') . ' at ' . gmdate('Y-m-d H:i:s') . ' UTC';
 
 $body = implode("\n", $lines);
 
-$subject = $SUBJECT . ' - ' . headerSafe($audience === 'patient' ? $name : $pharmacy);
+$subject = $SUBJECT . ' - ' . headerSafe($audience === 'patient' ? $name : $org);
 
 $headers = implode("\r\n", array(
     'From: AYC IT Enquiries <' . $FROM . '>',
