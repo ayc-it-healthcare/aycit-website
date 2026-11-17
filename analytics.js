@@ -2,7 +2,7 @@
    AYC IT HEALTHCARE — automation, dashboard and intelligence demos
 
    Three working demos on the #demos sheet. One practice switcher
-   (Clinic / Hospital / Dental / Therapy / Pharmacy) re-seeds all
+   (Clinic / Hospital / Dental / Therapy) re-seeds all
    three from SPECS below.
 
    Every number is synthetic. The daily series come from a seeded
@@ -19,7 +19,7 @@
    a table", which holds every value a tooltip can show.
 
    ?capture=1 and prefers-reduced-motion skip the run animation,
-   the same way site.js treats the Meridian tracker.
+   the same way site.js treats its reveal animations.
    ============================================================ */
 (function(){
   'use strict';
@@ -237,55 +237,6 @@
           ['Clients drifting away', '7 clients have missed two sessions in a row this month — a flag for outreach, not a diagnosis.'],
           ['Telehealth cancels late', 'Telehealth sessions are cancelled late twice as often as in-office ones.'],
           ['Superbills waiting', '23 superbills from the last two weeks have not been sent.']
-        ]
-      }
-    },
-
-    pharmacy: {
-      note: 'Sample independent pharmacy · about 600 prescriptions a week',
-      wf: {
-        title: 'From fill to the next refill',
-        trigger: 'Prescription is filled',
-        start: 'Day 0 · 11:15 AM',
-        volume: 600, per: 'prescription',
-        steps: [
-          {name:'Ready-for-pickup text',              min:0.5, at:'Day 0 · 11:20 AM',  log:'Ready text sent with pickup hours and a delivery option'},
-          {name:'Offer technician delivery',          min:1,   at:'Day 0 · 11:20 AM',  log:'Patient chose delivery, 5–8 PM today'},
-          {name:'Prior-authorization status updates', min:1.5, at:'Day 0 · 11:25 AM',  log:'No prior authorization needed, so no update was sent'},
-          {name:'Adherence check-in after 7 days',    min:0.5, at:'Day 7 · 10:00 AM',  log:'Check-in answered: taking it daily, no side effects'},
-          {name:'Refill reminder before running out', min:0.5, at:'Day 25 · 10:00 AM', log:'Refill reminder sent; refill requested in the app'},
-          {name:'Refill queued for the pharmacist',   min:0.5, at:'Day 25 · 10:01 AM', log:'Refill request placed in the pharmacy queue'}
-        ]
-      },
-      db: {
-        vol:  {noun:'Prescriptions filled', base:120, week:[0.3, 1.08, 1, 1, 1.04, 1.1, 0.65], noise:0.08, growth:0.1},
-        rate: {name:'Refills on time', from:68, to:79, target:80, lowerBetter:false, eventAt:0.5, event:'Refill reminders on'},
-        kpis: [
-          {label:'Deliveries',        v:{28:'312',    91:'884'},    d:{28:'18%',   91:'26%'},   up:true,  good:true},
-          {label:'Wait at the counter', v:{28:'11 min', 91:'12 min'}, d:{28:'2 min', 91:'3 min'}, up:false, good:true}
-        ],
-        brk: {title:'By channel', col:'Channel', rows:[
-          ['Counter pickup', 0.58, 76.2], ['Technician delivery', 0.17, 88.4], ['Drive-thru', 0.14, 79.0],
-          ['Long-term care', 0.07, 91.5], ['Mail', 0.04, 71.8]]}
-      },
-      ai: {
-        who: 'Patient', what: 'prescriptions', listTitle: "Tomorrow's refill pickups, scored",
-        exp: 'Expected missed refills', unit: 'refills', act1: 'Send extra reminder', act2: 'Offer delivery',
-        standby: 'Delivery offered and accepted', tile: ['Deliveries arranged', 'by a licensed technician'], reqFactor: 1, surge: {day:5, pct:0.16},
-        list: [
-          ['9:00 AM',  'Blood pressure',  12, ['Auto-refill on']],
-          ['9:30 AM',  'Type 2 diabetes', 48, ['Picked up late twice', 'Lives 11 miles away']],
-          ['10:15 AM', 'Cholesterol',     21, ['Reminder opened']],
-          ['11:00 AM', 'Thyroid',          9, ['Auto-refill on']],
-          ['12:30 PM', 'Inhaler',         43, ['Prior authorization pending']],
-          ['2:00 PM',  'Antidepressant',  36, ['New this month']],
-          ['3:30 PM',  'Blood thinner',   15, ['Delivery customer']],
-          ['5:00 PM',  'Heart failure',   59, ['3 late refills', 'No mobile number on file']]
-        ],
-        alerts: [
-          ['Maintenance refills overdue', '64 patients are more than seven days late on a maintenance refill.'],
-          ['One plan is slow on PAs', 'Prior authorizations from one plan are averaging 3.1 days to approve.'],
-          ['Delivery demand rising', 'Delivery requests from Zone 2 are up 30% in a month.']
         ]
       }
     }

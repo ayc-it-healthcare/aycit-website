@@ -5,19 +5,18 @@
    page; the hash selects which one is on, and the label block
    in the footer updates to match.
 
-   The three Meridian demos are real: state lives in the DOM
-   and the numbers recompute from it, so marking a dose taken
-   actually moves the adherence figure and requesting a refill
-   actually clears the low-stock alert. The demos keep their
+   The Meridian demos are real: the field switcher redraws the
+   storefront from MERIDIAN_FIELDS, and marking a dose taken
+   actually moves the adherence figure. The demos keep their
    state in the page and talk to no server. The enquiry form is
    the one exception: it posts to contact.php.
 
    The automation, dashboard and intelligence demos on #demos
    live in analytics.js, which loads after this file.
 
-   Old links keep working: #gap and #coverage were pages of the
-   pharmacy-only site and now open the matching block on the
-   pharmacy page (see ALIASES).
+   Old links keep working: #pharmacy, #gap and #coverage were
+   pharmacy pages and now open the Pharmacies card on
+   #industries (see ALIASES).
 
    To change the contact details, edit CONTACT below. That is
    the only place they are defined.
@@ -34,23 +33,23 @@
     email:     'contact@aycit.org',
     hours:     'Mon–Fri, 9:00–6:00 · Sat, 10:00–2:00',
     /* TODO: confirm with founders — where software clients can be served from */
-    serving:   'Software and analytics: remote, wherever you are · Pharmacy delivery: Los Angeles County, Orange County, Coachella Valley'
+    serving:   'Research, software and analytics: remote, wherever you are'
   };
 
   var SECTIONS = {
-    home:       {title:'OVERVIEW',   no:'AYC-001', doc:'Software and data for healthcare'},
+    home:       {title:'OVERVIEW',   no:'AYC-001', doc:'Healthcare research & technical development'},
     services:   {title:'SERVICES',   no:'AYC-002', doc:'Services'},
     industries: {title:'INDUSTRIES', no:'AYC-003', doc:'Industries'},
     demos:      {title:'LIVE DEMOS', no:'AYC-004', doc:'Live demos'},
-    pharmacy:   {title:'PHARMACY',   no:'Rx-005',  doc:'Pharmacy'},
-    meridian:   {title:'MERIDIAN',   no:'Rx-006',  doc:'Meridian'},
-    partner:    {title:'CONTACT',    no:'AYC-007', doc:'Contact'}
+    meridian:   {title:'MERIDIAN',   no:'AYC-005', doc:'Meridian'},
+    partner:    {title:'CONTACT',    no:'AYC-006', doc:'Contact'}
   };
 
   /* hash -> [sheet, id of the block to land on] */
   var ALIASES = {
-    gap:      ['pharmacy', 'pharm-gap'],
-    coverage: ['pharmacy', 'pharm-coverage']
+    pharmacy: ['industries', 'ind-pharmacy'],
+    gap:      ['industries', 'ind-pharmacy'],
+    coverage: ['industries', 'ind-pharmacy']
   };
 
   var $  = function(s, r){ return (r || document).querySelector(s); };
@@ -88,7 +87,8 @@
   var now = new Date();
   $('#yr').textContent = now.getFullYear();
   $('#lbDate').textContent = now.toLocaleDateString('en-US', {year:'numeric', month:'2-digit', day:'2-digit'});
-  $('#mDate').textContent  = now.toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+  var mDate = $('#mDate');
+  if(mDate) mDate.textContent = now.toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
   $('#refNo').textContent  = 'Ref ' + String(now.getFullYear()).slice(2) + '-' +
                              String(Math.floor(Math.random() * 899) + 100);
 
@@ -242,7 +242,155 @@
   });
 
   /* ============================================================
-     DEMO A — patient dashboard
+     MERIDIAN DEMO A — one app, every field
+     Mirrors meridian-app/src/data/facilities.ts: the same fields,
+     storefront names, modules and labels. Change both together.
+     Each card is [title, detail, pill or null].
+     ============================================================ */
+  var MODULES = {
+    appointments: {label:'Appointments', text:'Request or change a time, with reminders before each one.'},
+    medications:  {label:'Medications',  text:"Today's doses, missed-dose reports and a barriers check-in the care team sees."},
+    refills:      {label:'Refills',      text:'Refill reminders before running out, one-tap requests, renewals sent to the prescriber.'},
+    delivery:     {label:'Delivery',     text:"Pickup or delivery from the pharmacy, with the order's status."},
+    results:      {label:'Results',      text:'Lab, imaging and exam results with a plain-language summary.'},
+    careplan:     {label:'Care plan',    text:'Daily tasks from the care team, checked off at home, plus a quick how-are-you check-in.'},
+    forms:        {label:'Forms',        text:'Intake, consent and prep forms finished before the visit, not on a clipboard.'}
+  };
+
+  var MERIDIAN_FIELDS = [
+    {key:'clinic', short:'Primary care', name:'Demo Family Clinic', type:'Clinic', accent:'#5B4B8A', soft:'#ECE9F4',
+     blurb:'Appointments, medications and refills from your clinic.',
+     modules:[['appointments'], ['medications'], ['refills']],
+     cards:[['Next appointment', 'Annual physical · Tue, 9:30 AM', 'Confirmed'],
+            ['2 of 6 doses taken today', 'Mark each dose as you take it.', null],
+            ['Refill reminder: Atorvastatin', '6 days of supply left.', 'Due soon']]},
+    {key:'hospital', short:'Hospital', name:'Demo General Hospital', type:'Hospital', accent:'#2B5C8A', soft:'#E5EDF5',
+     blurb:'Your discharge plan, results and follow-ups after a hospital stay.',
+     modules:[['appointments', 'Follow-ups'], ['results'], ['careplan', 'Discharge plan']],
+     cards:[['Next follow-up', 'Cardiology follow-up · Thu, 10:00 AM', 'Confirmed'],
+            ['2 new results', 'Echocardiogram · Basic metabolic panel', 'New'],
+            ['Discharge plan: 2 of 4 done today', 'Walk 10 minutes · Weigh yourself each morning', null]]},
+    {key:'urgent-care', short:'Urgent care', name:'Demo Urgent Care', type:'Urgent care', accent:'#A5502A', soft:'#F7EAE3',
+     blurb:'Save your spot and keep up with care after your visit.',
+     modules:[['appointments', 'Visits'], ['medications', 'After your visit']],
+     cards:[['Need to be seen today?', 'Save your spot before you leave home.', '~25 min wait'],
+            ['After your visit', 'Amoxicillin 500 mg · 2 of 3 doses today', null]]},
+    {key:'specialist', short:'Specialist', name:'Demo Heart & Vascular', type:'Specialty clinic', accent:'#8E3A4E', soft:'#F6E8EC',
+     blurb:'Appointments, test results and pre-visit forms from your specialist.',
+     modules:[['appointments'], ['results'], ['forms']],
+     cards:[['Next appointment', 'New patient consult · Mon, 2:15 PM', 'Confirmed'],
+            ['1 new result', 'Lipid panel: ready to view', 'New'],
+            ['2 forms before your visit', 'Health history · Medication list', 'To do']]},
+    {key:'behavioral-health', short:'Behavioral health', name:'Demo Behavioral Health', type:'Behavioral health', accent:'#6E4A7E', soft:'#F1EAF4',
+     blurb:'Sessions, practice between sessions and check-in forms with your therapist.',
+     modules:[['appointments', 'Sessions'], ['careplan', 'Between sessions'], ['forms']],
+     cards:[['Next session', 'Individual therapy · Wed, 5:00 PM', 'Confirmed'],
+            ['Between sessions: 1 of 3 done today', 'Breathing exercise · Sleep log · Thought record', null],
+            ['1 check-in form', 'Weekly check-in before your session', 'To do']]},
+    {key:'physical-therapy', short:'Physical therapy', name:'Demo Physical Therapy', type:'Physical therapy', accent:'#4F7A33', soft:'#EDF3E6',
+     blurb:'Your sessions and home exercise program from your physical therapist.',
+     modules:[['appointments', 'Sessions'], ['careplan', 'Exercises'], ['forms']],
+     cards:[['Next session', 'Knee rehab · Fri, 8:00 AM', 'Confirmed'],
+            ['Exercises: 2 of 4 done today', 'Quad sets · Heel slides · Straight-leg raises', null],
+            ['1 form before your visit', 'Progress questionnaire', 'To do']]},
+    {key:'dental', short:'Dental', name:'Demo Dental', type:'Dental practice', accent:'#1F6F8B', soft:'#E3F0F4',
+     blurb:'Appointments and aftercare from your dental office.',
+     modules:[['appointments'], ['medications', 'Aftercare']],
+     cards:[['Next appointment', 'Check-up and cleaning · Tue, 3:00 PM', 'Confirmed'],
+            ['Aftercare: 1 of 2 today', 'Chlorhexidine rinse · Ibuprofen as needed', null]]},
+    {key:'vision', short:'Eye care', name:'Demo Eye Care', type:'Eye care', accent:'#3C4E9A', soft:'#E8EBF6',
+     blurb:'Eye exams, your latest prescription and forms before your visit.',
+     modules:[['appointments'], ['results', 'Exam results'], ['forms']],
+     cards:[['Next appointment', 'Annual eye exam · Sat, 11:00 AM', 'Confirmed'],
+            ['Exam results ready', 'Glasses and contact lens prescription', 'New'],
+            ['1 form before your visit', 'Vision history', 'To do']]},
+    {key:'pharmacy', short:'Pharmacy', name:'Demo Pharmacy', type:'Pharmacy', accent:'#2D5D55', soft:'#E7F0ED',
+     blurb:'Doses, refills and deliveries from your pharmacy.',
+     modules:[['medications'], ['refills'], ['delivery']],
+     cards:[['2 of 6 doses taken today', 'Mark each dose as you take it.', null],
+            ['Refill reminder: Atorvastatin', '6 days of supply left.', 'Due soon'],
+            ['Delivery: out for delivery', '2 prescriptions · arriving today', 'Live']]},
+    {key:'lab-imaging', short:'Lab & imaging', name:'Demo Lab & Imaging', type:'Lab & imaging', accent:'#8A6A1F', soft:'#F5EFDF',
+     blurb:'Book a draw or a scan, follow the prep, and get your results.',
+     modules:[['appointments'], ['results'], ['forms', 'Prep & forms']],
+     cards:[['Next appointment', 'Fasting blood draw · Tue, 7:30 AM', 'Confirmed'],
+            ['Prep: fast for 8 hours', 'Water is fine. Bring your ID and the order.', 'To do'],
+            ['3 results ready', 'Complete blood count · A1c · Lipid panel', 'New']]},
+    {key:'home-health', short:'Home health', name:'Demo Home Health', type:'Home health', accent:'#2F7D5B', soft:'#E4F2EB',
+     blurb:'Nurse and therapist visits at home, your medications and your care plan.',
+     modules:[['appointments', 'Visits'], ['medications'], ['careplan', 'Care plan']],
+     cards:[['Next visit', 'Nurse visit at home · Mon, 1–3 PM', 'Confirmed'],
+            ['3 of 5 doses taken today', 'Mark each dose as you take it.', null],
+            ['Care plan: 1 of 3 done today', 'Check blood pressure · Walk with your aide', null]]}
+  ];
+
+  var mfBar = $('#mfBar'), mfGrid = $('#mfGrid');
+
+  /* Builds an element with text content only: nothing here is markup. */
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function showField(key){
+    var f = MERIDIAN_FIELDS.filter(function(x){ return x.key === key; })[0] || MERIDIAN_FIELDS[0];
+    if(!mfGrid) return;
+    mfGrid.style.setProperty('--acc', f.accent);
+    mfGrid.style.setProperty('--acc-soft', f.soft);
+    $('#mfName').textContent  = f.name;
+    $('#mfType').textContent  = f.type + ' · Sample City, CA';
+    $('#mfBlurb').textContent = f.blurb;
+
+    var cards = $('#mfCards');
+    cards.textContent = '';
+    f.cards.forEach(function(c){
+      var card = el('div', 'mf-card'), main = el('div');
+      main.appendChild(el('div', 'nm', c[0]));
+      main.appendChild(el('div', 'sub', c[1]));
+      card.appendChild(main);
+      if(c[2]) card.appendChild(el('span', 'pill', c[2]));
+      cards.appendChild(card);
+    });
+
+    var labels = f.modules.map(function(m){ return m[1] || MODULES[m[0]].label; });
+    var tabs = $('#mfTabs');
+    tabs.textContent = '';
+    ['Home'].concat(labels, ['Account']).forEach(function(t, i){
+      tabs.appendChild(el('span', i === 0 ? 'on' : '', t));
+    });
+
+    var mods = $('#mfModules');
+    mods.textContent = '';
+    f.modules.forEach(function(m, i){
+      var row = el('div', 'mf-mod');
+      row.appendChild(el('b', '', labels[i]));
+      row.appendChild(el('span', '', MODULES[m[0]].text));
+      mods.appendChild(row);
+    });
+
+    $$('button', mfBar).forEach(function(b){
+      var on = b.getAttribute('data-field') === f.key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  if(mfBar){
+    MERIDIAN_FIELDS.forEach(function(f){
+      var b = el('button', '', f.short);
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('data-field', f.key);
+      b.addEventListener('click', function(){ showField(f.key); });
+      mfBar.appendChild(b);
+    });
+    showField('clinic');
+  }
+
+  /* ============================================================
+     MERIDIAN DEMO B — medications and adherence
      Adherence is derived from the rows, never stored separately.
      ============================================================ */
   var mPct   = $('#mPct'),
@@ -251,7 +399,7 @@
 
   function refreshAdherence(){
     var doses = $$('[data-dose]');
-    if(!doses.length) return;
+    if(!doses.length || !mPct || !mTaken) return;
     var taken = doses.filter(function(d){ return d.classList.contains('taken'); }).length;
     mPct.textContent   = Math.round(taken / doses.length * 100) + '%';
     mTaken.textContent = taken + ' of ' + doses.length + ' taken';
@@ -266,199 +414,13 @@
     });
   });
 
-  /* the dashboard's Refill button jumps to the refill demo below */
-  var jump = $('[data-jump="refills"]');
-  if(jump){
-    jump.addEventListener('click', function(e){
-      e.preventDefault();
-      var target = $('#demo-refills');
-      if(target) target.scrollIntoView({behavior: STATIC ? 'auto' : 'smooth', block:'start'});
-    });
-  }
-
-  /* ============================================================
-     DEMO B — refill centre
-     Requesting a refill clears that medication's low-stock
-     alert, which is the figure Demo A is showing.
-     ============================================================ */
-  var refillHint = $('#refillHint');
-
-  function refreshRefills(){
-    var cards = $$('[data-refill]');
-    if(!cards.length) return;
-
-    var low = 0, sent = 0;
-    cards.forEach(function(c){
-      if(c.classList.contains('done')) sent++;
-      else if(c.classList.contains('low')) low++;
-    });
-
-    if(mLow) mLow.textContent = low;
-
-    var parts = [];
-    if(sent) parts.push(sent + ' request' + (sent === 1 ? '' : 's') + ' sent');
-    parts.push(low ? low + ' medication' + (low === 1 ? '' : 's') + ' low' : 'no low stock');
-    refillHint.textContent = parts.join(' · ');
-  }
-
-  $$('[data-refill-btn]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var card = btn.closest('[data-refill]');
-      card.classList.remove('low');
-      card.classList.add('done');
-
-      var tag = $('.tag-low', card);
-      if(tag){ tag.textContent = 'Requested'; tag.style.background = 'var(--mint-line)'; tag.style.color = '#1B5540'; }
-
-      btn.textContent = 'Requested ✓';
-      btn.disabled = true;
-      btn.classList.remove('btn-amber');
-      refreshRefills();
-    });
-  });
-
-  /* stock bars are driven by the data-pct on each card */
-  $$('[data-refill]').forEach(function(card){
-    var fill = $('.bar span', card);
-    var pct  = card.getAttribute('data-pct');
-    if(fill && pct) fill.style.width = pct + '%';
-  });
-
-  /* ============================================================
-     DEMO C — delivery scheduling and order tracking
-     ============================================================ */
-  var pickCount = $('#pickCount'),
-      slotEcho  = $('#slotEcho'),
-      schedBtn  = $('#schedBtn'),
-      tracker   = $('#tracker'),
-      trackBar  = $('#trackBar'),
-      trackEta  = $('#trackEta'),
-      ordNo     = $('#ordNo');
-
-  var STEPS = ['Packed', 'Picked up', 'En Route', 'Delivered'];
-  var timers = [];
-
-  function refreshPicks(){
-    var n = $$('.pick.on').length;
-    pickCount.textContent = n + ' medication' + (n === 1 ? '' : 's');
-    schedBtn.disabled = n === 0;
-  }
-
-  function togglePick(el){
-    var on = el.classList.toggle('on');
-    el.setAttribute('aria-checked', on ? 'true' : 'false');
-    refreshPicks();
-  }
-
-  $$('[data-pick]').forEach(function(el){
-    el.addEventListener('click', function(){ togglePick(el); });
-    el.addEventListener('keydown', function(e){
-      if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); togglePick(el); }
-    });
-  });
-
-  $$('#slots .slot').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      $$('#slots .slot').forEach(function(b){ b.classList.remove('on'); });
-      btn.classList.add('on');
-      slotEcho.textContent = btn.getAttribute('data-slot');
-    });
-  });
-
-  function setStep(i){
-    var labels = $$('#trackSteps span');
-    labels.forEach(function(s, idx){ s.classList.toggle('on', idx === i); });
-    trackBar.style.width = ((i + 1) / STEPS.length * 100) + '%';
-
-    if(i === STEPS.length - 1){
-      trackEta.innerHTML = 'Delivered by a licensed technician · <b>signature captured</b>';
-    }
-  }
-
-  function startTracking(){
-    timers.forEach(clearTimeout);
-    timers = [];
-
-    ordNo.textContent = 'ORD-' + (Math.floor(Math.random() * 8999) + 1000);
-    var slot = $('#slots .slot.on');
-    var when = slot ? slot.getAttribute('data-slot') : 'ASAP';
-    trackEta.innerHTML = 'Estimated arrival: <b>' +
-      (when === 'Morning' ? 'Tomorrow, 9 AM – 12 PM'
-       : when === 'Evening' ? 'Today, 5 – 8 PM'
-       : 'Today, within 90 minutes') + '</b>';
-
-    tracker.classList.add('on');
-    setStep(0);
-
-    if(STATIC){ setStep(STEPS.length - 1); return; }
-
-    for(var i = 1; i < STEPS.length; i++){
-      (function(step){
-        timers.push(setTimeout(function(){ setStep(step); }, step * 1700));
-      })(i);
-    }
-  }
-
-  if(schedBtn) schedBtn.addEventListener('click', startTracking);
-
-  /* ============================================================
-     COVERAGE CHECKER
-     Zone data is read out of the rendered page so the cards
-     stay the single source of truth.
-     ============================================================ */
-  var ZONES = $$('.zone').map(function(z){
-    return {
-      name:   $('.zone-n', z).textContent.trim(),
-      eta:    $('.zone-eta', z).textContent.trim(),
-      cities: $$('li', z).map(function(li){ return li.textContent.trim().toLowerCase(); })
-    };
-  });
-
-  var zipForm = $('#zipForm'),
-      zipOut  = $('#zipOut');
-
-  /* The visitor's own text goes in as text, never as markup. */
-  function say(cls, before, bold, after){
-    zipOut.className = 'check-out on ' + cls;
-    zipOut.textContent = before;
-    if(!bold) return;
-    var b = document.createElement('b');
-    b.textContent = bold;
-    zipOut.appendChild(b);
-    zipOut.appendChild(document.createTextNode(after));
-  }
-
-  if(zipForm){
-    zipForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      var typed = $('#z-city').value.trim();
-      /* "Long Beach, CA", "long beach california" and stray dots all
-         count as "long beach" */
-      var q = typed.toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim()
-                   .replace(/(\s(ca|calif|california|usa|us))+$/, '');
-
-      if(!q){
-        say('no', 'Enter a city name and we will check it against the four zones.');
-        return;
-      }
-      if(/^\d{5}(-\d{4})?$/.test(q)){
-        say('no', 'Enter the city name rather than a ZIP code — for example Long Beach, Anaheim, Irvine or Indio.');
-        return;
-      }
-
-      var hit = null;
-      ZONES.forEach(function(z){
-        if(!hit && z.cities.indexOf(q) !== -1) hit = z;
-      });
-
-      if(hit){
-        /* lower-case only the first letter — "Same-day by 7 PM" must keep its PM */
-        var eta = hit.eta.charAt(0).toLowerCase() + hit.eta.slice(1);
-        say('yes', 'Yes — we deliver there. ', hit.name, ', ' + eta + '. A licensed technician brings it to the door.');
-      } else {
-        say('no', 'Not yet. ', typed, ' is outside the four current zones — tell us and we will add it to the ' +
-          'waiting list. Zones open where pharmacies ask for them.');
-      }
+  /* Requesting the low refill clears the low-stock tile. */
+  var mRefill = $('#mRefill');
+  if(mRefill){
+    mRefill.addEventListener('click', function(){
+      mRefill.textContent = 'Requested ✓';
+      mRefill.disabled = true;
+      if(mLow) mLow.textContent = '0';
     });
   }
 
@@ -466,8 +428,9 @@
      PARTNER FORM
      ============================================================ */
   /* "provider" covers every organization: hospitals, clinics, dental,
-     therapy and pharmacies. contact.php keeps patients labelled
-     "Patient", which the Discord bot relies on to hide their details. */
+     therapy, pharmacies, labs and research teams. contact.php keeps
+     patients labelled "Patient", which the Discord bot relies on to
+     hide their details. */
   var form = $('#partnerForm'),
       sent = $('#sent'),
       audience = 'provider';
@@ -539,7 +502,7 @@
       sent.className = 'sent ok on';
       sent.textContent = audience === 'provider'
         ? 'Received. We will reply within one business day to set up a walkthrough.'
-        : 'Received. We will check whether your provider or pharmacy already works with AYC IT and let you know.';
+        : 'Received. We will check whether your provider already works with AYC IT and let you know.';
       form.reset();
       applyAudience();
     }
@@ -615,9 +578,6 @@
      BOOT
      ============================================================ */
   refreshAdherence();
-  refreshRefills();
-  refreshPicks();
-  if(CAPTURE) startTracking();   /* so the tracker exports rather than sitting hidden */
 
   window.addEventListener('hashchange', function(){
     show(location.hash.replace('#', ''));

@@ -243,18 +243,6 @@ a{color:inherit;text-decoration:none}
 .callout strong{color:var(--amber-ink)}
 .callout p{font-size:14.5px;color:var(--ink);line-height:1.55}
 
-/* ---------- big pull figure ---------- */
-.figure-band{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;
-}
-.fig{
-  background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:22px;
-}
-.fig-n{font-family:var(--serif);font-size:42px;font-weight:700;line-height:1;
-  letter-spacing:-.025em;margin-bottom:8px;color:var(--teal)}
-.fig-n.warn{color:var(--coral-ink)}
-.fig-l{font-size:14px;color:var(--slate);line-height:1.5}
-
 /* ---------- buttons ---------- */
 .btn{
   display:inline-block;font-family:var(--sans);font-size:14.5px;font-weight:700;
@@ -272,8 +260,8 @@ a{color:inherit;text-decoration:none}
 
 /* ============================================================
    MERIDIAN PRODUCT DEMOS
-   Three working reproductions of the client's prototype
-   screens. All state is in-memory; see site.js.
+   The storefront switcher and the medications screen. All
+   state is in-memory; see site.js.
    ============================================================ */
 .demo{
   background:var(--card);border:1px solid var(--rule);border-radius:18px;
@@ -321,7 +309,7 @@ a{color:inherit;text-decoration:none}
 .dose-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 .dose-main{flex:1;min-width:0}
 /* name over condition, matching the Meridian prototype */
-.dose-name,.dose-cond,.pick-name,.pick-sub{display:block}
+.dose-name,.dose-cond{display:block}
 .dose-name{font-weight:700;font-size:15px;transition:color .2s}
 .dose.taken .dose-name{text-decoration:line-through;color:var(--slate)}
 .dose-cond{font-size:13px;color:var(--slate)}
@@ -360,125 +348,39 @@ a{color:inherit;text-decoration:none}
 .pill.warn{background:var(--amber);color:var(--amber-ink)}
 .pill.bad{background:var(--coral);color:var(--coral-ink)}
 
-/* -- refill centre -- */
-.refill-card{
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  border:1px solid var(--rule);border-radius:var(--r);padding:17px 20px;margin-bottom:11px;
-  background:var(--card);transition:background .2s,border-color .2s;
-}
-.refill-card.low{background:var(--amber);border-color:var(--amber-line)}
-.refill-card.done{background:var(--mint);border-color:var(--mint-line)}
-.rx-ico{
-  width:44px;height:44px;border-radius:11px;flex-shrink:0;
-  display:grid;place-items:center;
-}
-.rx-ico svg,.rx-ico img{width:24px;height:24px;display:block}
-.refill-main{flex:1;min-width:190px}
-.refill-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:3px}
-.refill-title .nm{font-weight:700;font-size:16px}
-.refill-title .dose-mg{font-size:13.5px;color:var(--slate)}
-.tag-low{
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
-  background:var(--amber-line);color:var(--amber-ink);padding:3px 8px;border-radius:20px;
-}
-.refill-meta{font-size:13.5px;color:var(--slate);margin-bottom:10px}
-.refill-meta b{color:var(--ink);font-weight:700}
-.bar{height:6px;border-radius:20px;background:var(--rule);overflow:hidden;max-width:330px}
-.bar span{display:block;height:100%;border-radius:20px;transition:width .5s ease}
+/* -- Meridian storefronts (Demo A). site.js sets --acc and --acc-soft per field. -- */
+.mf-seg{display:flex;flex-wrap:wrap}
+.mf-grid{--acc:var(--teal);--acc-soft:var(--teal-l);
+  display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+.mf-phone{border:1px solid var(--rule);border-radius:26px;background:var(--paper);
+  padding:18px 16px 0;overflow:hidden;box-shadow:var(--shadow);width:100%;max-width:360px}
+.mf-top{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.mf-chip{width:38px;height:38px;border-radius:11px;flex-shrink:0;display:grid;place-items:center;
+  background:var(--acc-soft);color:var(--acc);transition:background .2s,color .2s}
+.mf-chip svg{width:20px;height:20px}
+.mf-name{font-weight:700;font-size:16px}
+.mf-type{font-size:12.5px;color:var(--slate)}
+.mf-blurb{font-size:13.5px;color:var(--slate);margin-bottom:12px;line-height:1.45}
+.mf-card{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:13px 14px;margin-bottom:9px}
+.mf-card .nm{font-weight:700;font-size:14.5px}
+.mf-card .sub{font-size:12.5px;color:var(--slate);margin-top:2px;line-height:1.4}
+.mf-card .pill{background:var(--acc-soft);color:var(--acc)}
+.mf-tabs{display:flex;gap:4px;margin:14px -16px 0;padding:10px 8px 12px;
+  border-top:1px solid var(--rule);background:var(--card)}
+.mf-tabs span{flex:1;min-width:0;text-align:center;font-size:11px;font-weight:600;color:var(--slate);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mf-tabs span.on{color:var(--acc)}
+.mf-side h4{font-family:var(--serif);font-size:21px;font-weight:700;margin-bottom:14px}
+.mf-mod{border-left:3px solid var(--acc);padding:3px 0 3px 13px;margin-bottom:13px}
+.mf-mod b{display:block;font-size:15px}
+.mf-mod span{font-size:13.5px;color:var(--slate);line-height:1.5}
+.mf-note{font-size:13.5px;color:var(--slate);margin-top:18px;line-height:1.55}
 
-/* -- delivery -- */
-.deliv-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px}
-.pharm-card{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  border:1px solid var(--rule);border-radius:var(--r);padding:17px 20px;margin-bottom:20px;
-}
-.pharm-card .nm{font-weight:700;font-size:16px}
-.pharm-card .sub{font-size:13.5px;color:var(--slate)}
-.pharm-badge{margin-left:auto;text-align:right}
-.pharm-badge .b1{font-size:13px;font-weight:700;color:var(--go)}
-.pharm-badge .b2{font-size:12.5px;color:var(--slate)}
-
-.pick{
-  display:flex;align-items:center;gap:13px;
-  border:1px solid var(--rule);border-radius:var(--r-s);
-  padding:13px 16px;margin-bottom:9px;cursor:pointer;background:var(--card);
-  transition:background .18s,border-color .18s;
-}
-.pick:hover{border-color:var(--rule-2)}
-.pick.on{background:var(--teal-l);border-color:var(--teal)}
-.pick-box{
-  width:19px;height:19px;border-radius:5px;flex-shrink:0;
-  border:1.5px solid var(--rule-2);background:var(--card);
-  display:grid;place-items:center;
-}
-.pick-box svg{width:12px;height:12px;color:#fff;opacity:0;transition:opacity .15s}
-.pick.on .pick-box{background:var(--teal);border-color:var(--teal)}
-.pick.on .pick-box svg{opacity:1}
-.pick-main{flex:1;min-width:0}
-.pick-name{font-weight:700;font-size:15px}
-.pick-sub{font-size:13px;color:var(--slate)}
-
-.deliv-panel{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
-.deliv-panel-top{background:var(--teal);color:#fff;padding:17px 20px}
-.deliv-panel-top .label{color:rgba(255,255,255,.7);display:block;margin-bottom:6px}
-.deliv-panel-top p{font-size:15px;font-weight:500;line-height:1.4}
-.deliv-panel-body{padding:18px 20px}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.slot{
-  border:1px solid var(--rule);border-radius:var(--r-s);padding:12px 10px;
-  text-align:center;cursor:pointer;background:var(--card);transition:background .16s,border-color .16s;
-}
-.slot:hover{border-color:var(--rule-2)}
-.slot.on{background:var(--teal-l);border-color:var(--teal)}
-.slot-t{font-weight:700;font-size:14px}
-.slot-s{font-size:11.5px;color:var(--slate);line-height:1.35;margin-top:2px}
-.summary{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;
-  background:var(--paper-2);border-radius:var(--r-s);padding:15px 17px;margin-top:16px;
-}
-.summary .s1{font-size:13.5px;color:var(--slate);line-height:1.45}
-.summary .s1 b{color:var(--ink)}
-
-/* -- order tracker (from the mobile prototype) -- */
-.tracker{margin-top:18px;border:1px solid var(--mint-line);background:var(--mint);
-  border-radius:var(--r);padding:19px 21px;display:none}
-.tracker.on{display:block}
-.tracker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  flex-wrap:wrap;margin-bottom:15px}
-.tracker-head .nm{font-weight:700;font-size:16px}
-.track-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
-.track-steps span{font-size:12.5px;color:var(--slate);text-align:center;transition:color .3s}
-.track-steps span.on{color:var(--teal);font-weight:700}
-.track-bar{height:6px;border-radius:20px;background:#fff;overflow:hidden}
-.track-bar span{display:block;height:100%;background:var(--go);border-radius:20px;
-  width:0;transition:width .6s cubic-bezier(.5,0,.2,1)}
-.track-eta{font-size:13.5px;color:var(--slate);margin-top:11px}
-.track-eta b{color:var(--ink)}
-
-/* ---------- coverage ---------- */
-.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.zone{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:20px 22px}
-.zone-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.zone-n{
-  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
-  background:var(--teal);color:#fff;padding:3px 9px;border-radius:20px;
-}
-.zone-eta{font-size:12.5px;color:var(--slate)}
-.zone ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.zone li{font-size:13px;color:var(--slate);background:var(--paper-2);
-  padding:4px 10px;border-radius:20px}
-
-.checker{
-  background:var(--card);border:1px solid var(--rule);border-radius:var(--r);
-  padding:22px 24px;margin-bottom:22px;box-shadow:var(--shadow);
-}
-.checker-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.checker-row input{flex:1;min-width:200px}
-.check-out{margin-top:14px;font-size:14.5px;display:none;border-radius:var(--r-s);padding:14px 16px}
-.check-out.on{display:block}
-.check-out.yes{background:var(--mint);border:1px solid var(--mint-line);color:#1B5540}
-.check-out.no{background:var(--amber);border:1px solid var(--amber-line);color:var(--amber-ink)}
-.check-out b{font-weight:700}
+/* ---------- engagement steps (Services) ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.steps .label{display:block;color:var(--teal);margin-bottom:8px}
+.steps-note{margin-top:18px;font-size:14.5px}
 
 /* ---------- forms ---------- */
 .form-card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);
@@ -559,7 +461,7 @@ footer{border-top:1px solid var(--rule);margin-top:8px}
 .svc-go + .svc-go{margin-top:0;padding-top:6px}
 .svc-go:hover{color:var(--teal-d);text-decoration:underline}
 
-#pharm-gap,#pharm-coverage{scroll-margin-top:66px}
+#ind-pharmacy,#svc-research,#svc-dev,#demo-fields,#demo-meds{scroll-margin-top:66px}
 /* header (66px) plus the sticky practice bar, which wraps to more lines as the window narrows */
 #demo-wf,#demo-db,#demo-ai{scroll-margin-top:122px}
 @media(max-width:1000px){#demo-wf,#demo-db,#demo-ai{scroll-margin-top:170px}}
@@ -787,8 +689,8 @@ footer{border-top:1px solid var(--rule);margin-top:8px}
 @media(max-width:1000px){
   .stats{grid-template-columns:1fr 1fr}
   .tiles{grid-template-columns:1fr}
-  .sched-grid,.deliv-grid{grid-template-columns:1fr}
-  .figure-band{grid-template-columns:1fr}
+  .sched-grid{grid-template-columns:1fr}
+  .mf-grid{grid-template-columns:1fr}
   .labelblock{grid-template-columns:1fr 1fr}
   .lb:nth-child(2){border-right:0}
 }
@@ -808,11 +710,10 @@ footer{border-top:1px solid var(--rule);margin-top:8px}
 @media(max-width:560px){
   .stats{grid-template-columns:1fr}
   .row-2{grid-template-columns:1fr}
-  .slots{grid-template-columns:1fr}
+  .mf-seg button{padding:6px 11px;font-size:13px}
   .labelblock{grid-template-columns:1fr}
   .lb{border-right:0;border-bottom:1px solid var(--rule)}
   .lb:last-child{border-bottom:0}
-  .track-steps span{font-size:11px}
 }
 
 @media(prefers-reduced-motion:reduce){
