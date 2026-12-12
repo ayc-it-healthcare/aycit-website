@@ -5,11 +5,12 @@
    page; the hash selects which one is on, and the label block
    in the footer updates to match.
 
-   The Meridian demos are real: the field switcher redraws the
-   storefront from MERIDIAN_FIELDS, and marking a dose taken
-   actually moves the adherence figure. The demos keep their
-   state in the page and talk to no server. The enquiry form is
-   the one exception: it posts to contact.php.
+   The Meridian and Equinox demos are real: the field switcher
+   redraws the storefront from MERIDIAN_FIELDS, and marking a dose
+   taken or missed on #equinox moves the adherence figure and the
+   care team view. The demos keep their state in the page and talk
+   to no server. The enquiry form is the one exception: it posts
+   to contact.php.
 
    The automation, dashboard and intelligence demos on #demos
    live in analytics.js, which loads after this file.
@@ -42,7 +43,8 @@
     industries: {title:'INDUSTRIES', no:'AYC-003', doc:'Industries'},
     demos:      {title:'LIVE DEMOS', no:'AYC-004', doc:'Live demos'},
     meridian:   {title:'MERIDIAN',   no:'AYC-005', doc:'Meridian'},
-    partner:    {title:'CONTACT',    no:'AYC-006', doc:'Contact'}
+    equinox:    {title:'EQUINOX',    no:'AYC-006', doc:'Equinox'},
+    partner:    {title:'CONTACT',    no:'AYC-007', doc:'Contact'}
   };
 
   /* hash -> [sheet, id of the block to land on] */
@@ -390,37 +392,409 @@
   }
 
   /* ============================================================
-     MERIDIAN DEMO B — medications and adherence
-     Adherence is derived from the rows, never stored separately.
-     ============================================================ */
-  var mPct   = $('#mPct'),
-      mTaken = $('#mTaken'),
-      mLow   = $('#mLow');
+     EQUINOX — medication adherence tracker
+     The Medications tab of the Meridian app, on the web
+     (meridian-app/src/app/(tabs)/medications.tsx): mark a dose
+     taken, report a missed dose with a reason, and a barriers
+     check-in. MISS_REASONS, BARRIERS and Alex's doses are copied
+     from meridian-app/src/data/seed.ts (the pharmacy demo
+     account): change both together. The care team steps follow
+     the staff view in the Kings Pharmacy prototype.
 
-  function refreshAdherence(){
-    var doses = $$('[data-dose]');
-    if(!doses.length || !mPct || !mTaken) return;
-    var taken = doses.filter(function(d){ return d.classList.contains('taken'); }).length;
-    mPct.textContent   = Math.round(taken / doses.length * 100) + '%';
-    mTaken.textContent = taken + ' of ' + doses.length + ' taken';
+     Adherence is derived from the doses, never stored separately:
+     doses taken / doses scheduled today, as in the app's
+     adherence(). A missed dose counts against it.
+     ============================================================ */
+  var MISS_REASONS = [
+    {id:'forgot', label:'I forgot',               act:'Suggest dose reminders'},
+    {id:'ranout', label:'I ran out',              act:'Offer an early refill'},
+    {id:'sidefx', label:'Side effects',           act:'Call about side effects'},
+    {id:'cost',   label:'Cost',                   act:'Review cost options'},
+    {id:'away',   label:"Didn't have it with me", act:'Suggest a spare supply or a reminder'},
+    {id:'form',   label:'Hard to take',           act:'Discuss another form'},
+    {id:'noneed', label:"Felt I didn't need it",  act:'Explain why the medicine matters'},
+    {id:'other',  label:'Something else',         act:'Read the note and follow up'}
+  ];
+
+  var BARRIERS = [
+    {id:'forget', label:'I forget doses',                      act:'Set up dose reminders'},
+    {id:'cost',   label:'Cost is a problem',                   act:'Review cost options'},
+    {id:'sidefx', label:'Side effects bother me',              act:'Call about side effects'},
+    {id:'form',   label:'Hard to take',                        act:'Discuss another form'},
+    {id:'how',    label:"I'm not sure how or when to take it", act:'Schedule a medication review'},
+    {id:'access', label:'Getting there is hard',               act:'Offer delivery'},
+    {id:'ranout', label:'I run out before my refill',          act:'Check refill timing'},
+    {id:'many',   label:'Too many medications to track',       act:'Review the schedule with the prescriber'}
+  ];
+
+  /* Alex's doses today. status: due | taken | missed. */
+  var EQ_DOSES = [
+    {id:'d1', med:'Levothyroxine 50 mcg', cond:'Hypothyroidism',  time:'7:00 AM', color:'var(--m1)', status:'taken', at:'7:05 AM'},
+    {id:'d2', med:'Omeprazole 20 mg',     cond:'Acid Reflux',     time:'7:30 AM', color:'var(--m2)', status:'due'},
+    {id:'d3', med:'Lisinopril 10 mg',     cond:'Blood Pressure',  time:'8:00 AM', color:'var(--m3)', status:'taken', at:'8:02 AM'},
+    {id:'d4', med:'Metformin 500 mg',     cond:'Type 2 Diabetes', time:'8:00 AM', color:'var(--m4)', status:'due'},
+    {id:'d5', med:'Metformin 500 mg',     cond:'Type 2 Diabetes', time:'6:00 PM', color:'var(--m4)', status:'due'},
+    {id:'d6', med:'Atorvastatin 20 mg',   cond:'Cholesterol',     time:'9:00 PM', color:'var(--m5)', status:'due'}
+  ];
+
+  /* Already waiting in the care team view, so it is never empty. */
+  var EQ_SAMPLE_ROWS = [
+    {id:'s1', who:'Sample patient B', when:'Today, 8:40 AM', issue:'Missed 3 doses this week',
+     det:'Reason given: I ran out', act:'Offer an early refill'},
+    {id:'s2', who:'Sample patient C', when:'Yesterday', issue:'Barrier: Cost is a problem',
+     det:'Two prescriptions, one of them new', act:'Review cost options'}
+  ];
+
+  var eq = {
+    missing:    null,  /* id of the dose being reported */
+    barrierLog: [],    /* [{ids:[], note:'', at:''}] */
+    refillAt:   null,  /* when the low refill was requested */
+    contacted:  {}     /* care team row id -> true */
+  };
+
+  var mSched   = $('#mSched'),
+      mMiss    = $('#mMiss'),
+      mReasons = $('#mReasons'),
+      mNote    = $('#mNote'),
+      mShare   = $('#mShare'),
+      mErr     = $('#mReasonErr'),
+      mLow     = $('#mLow'),
+      eqStatus = $('#eqStatus'),
+      tList    = $('#tList');
+
+  function byId(list, id){ return list.filter(function(x){ return x.id === id; })[0]; }
+
+  function timeNow(){
+    return new Date().toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
   }
 
-  $$('[data-dose] .dose-check').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var row = btn.closest('[data-dose]');
-      var on  = row.classList.toggle('taken');
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      refreshAdherence();
-    });
-  });
+  function adherence(){
+    var taken  = EQ_DOSES.filter(function(d){ return d.status === 'taken'; }).length,
+        missed = EQ_DOSES.filter(function(d){ return d.status === 'missed'; }).length;
+    return {taken:taken, missed:missed, total:EQ_DOSES.length,
+            percent:Math.round(taken / EQ_DOSES.length * 100)};
+  }
 
-  /* Requesting the low refill clears the low-stock tile. */
+  function adherenceLine(){
+    var a = adherence();
+    return a.taken + ' of ' + a.total + ' doses taken today.';
+  }
+
+  /* Screen-reader announcement. Cleared first so a repeat is read again. */
+  function say(text){
+    if(!eqStatus) return;
+    eqStatus.textContent = '';
+    setTimeout(function(){ eqStatus.textContent = text; }, 40);
+  }
+
+  function icon(id){
+    var NS = 'http://www.w3.org/2000/svg',
+        svg = document.createElementNS(NS, 'svg'),
+        use = document.createElementNS(NS, 'use');
+    svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', '#' + id);
+    svg.appendChild(use);
+    return svg;
+  }
+
+  function actButton(cls, text, label, act, id){
+    var b = el('button', cls, text);
+    b.type = 'button';
+    b.setAttribute('aria-label', label);
+    b.setAttribute('data-act', act);
+    b.setAttribute('data-id', id);
+    return b;
+  }
+
+  function doseRow(d){
+    var row = el('div', 'dose' + (d.status === 'due' ? '' : ' ' + d.status));
+    row.setAttribute('data-dose', d.id);
+
+    var dot = el('span', 'dose-dot');
+    dot.style.background = d.color;
+    row.appendChild(dot);
+
+    var main = el('span', 'dose-main');
+    main.appendChild(el('span', 'dose-name', d.med));
+    main.appendChild(el('span', 'dose-cond', d.cond));
+    if(d.status === 'taken')  main.appendChild(el('span', 'pill', 'Taken ' + d.at));
+    if(d.status === 'missed') main.appendChild(el('span', 'pill bad', 'Missed · ' + byId(MISS_REASONS, d.reason).label));
+    row.appendChild(main);
+    row.appendChild(el('span', 'dose-time', d.time));
+
+    var acts = el('span', 'dose-acts'), name = d.med + ' at ' + d.time;
+    if(d.status === 'due'){
+      var miss = actButton('eq-btn miss', null, 'Report ' + name + ' as missed', 'miss', d.id),
+          take = actButton('eq-btn take', null, 'Mark ' + name + ' as taken', 'take', d.id);
+      miss.appendChild(icon('i-x'));
+      take.appendChild(icon('i-check'));
+      acts.appendChild(miss);
+      acts.appendChild(take);
+    } else if(d.status === 'taken'){
+      acts.appendChild(actButton('btn btn-ghost btn-sm', 'Undo', 'Undo ' + name, 'undo', d.id));
+    } else {
+      acts.appendChild(actButton('btn btn-ghost btn-sm', 'Edit', 'Edit the missed dose report for ' + name, 'miss', d.id));
+    }
+    row.appendChild(acts);
+    return row;
+  }
+
+  /* The missed-dose panel sits under the row it reports on, or is
+     parked just after the schedule while closed. */
+  function placeMiss(){
+    $$('.dose.reporting', mSched).forEach(function(r){ r.classList.remove('reporting'); });
+    var row = eq.missing && mSched.querySelector('[data-dose="' + eq.missing + '"]');
+    if(row){
+      row.classList.add('reporting');
+      mSched.insertBefore(mMiss, row.nextSibling);
+    } else {
+      mSched.parentNode.insertBefore(mMiss, mSched.nextSibling);
+    }
+  }
+
+  function renderDoses(focusId, focusAct){
+    if(!mSched) return;
+    if(mMiss.parentNode === mSched) mSched.parentNode.insertBefore(mMiss, mSched.nextSibling);
+    mSched.textContent = '';
+    EQ_DOSES.forEach(function(d){ mSched.appendChild(doseRow(d)); });
+    if(eq.missing) placeMiss();
+
+    var a = adherence();
+    $('#mPct').textContent     = a.percent + '%';
+    $('#mTaken').textContent   = a.taken + ' of ' + a.total + ' taken';
+    $('#mMissed').textContent  = a.missed;
+    $('#mMissedS').textContent = a.missed === 0 ? 'none reported' : (a.missed === 1 ? 'dose reported' : 'doses reported');
+
+    if(focusId){
+      var f = mSched.querySelector('[data-id="' + focusId + '"][data-act="' + focusAct + '"]') ||
+              mSched.querySelector('[data-id="' + focusId + '"]');
+      if(f) f.focus();
+    }
+    renderTeam();
+  }
+
+  function openMiss(d){
+    eq.missing = d.id;
+    $('#mMissMed').textContent = d.med + ' · ' + d.time;
+    $$('input', mReasons).forEach(function(i){ i.checked = i.value === d.reason; });
+    mNote.value = d.note || '';
+    mShare.setAttribute('aria-checked', d.shared === false ? 'false' : 'true');
+    mErr.classList.remove('on');
+    placeMiss();
+    mMiss.hidden = false;
+    $('#mMissTitle').focus();
+  }
+
+  /* Returns the id of the dose that was being reported. */
+  function closeMiss(){
+    var id = eq.missing;
+    eq.missing = null;
+    mMiss.hidden = true;
+    placeMiss();
+    return id;
+  }
+
+  function cancelMiss(){
+    var id = closeMiss();
+    var f = id && mSched.querySelector('[data-id="' + id + '"]');
+    if(f) f.focus();
+  }
+
+  if(mSched && mMiss){
+    MISS_REASONS.forEach(function(r){
+      var lab = el('label'), inp = el('input');
+      inp.type = 'radio';
+      inp.name = 'mReason';
+      inp.value = r.id;
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(r.label));
+      mReasons.appendChild(lab);
+    });
+    mReasons.addEventListener('change', function(){ mErr.classList.remove('on'); });
+
+    mSched.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-act]');
+      if(!b) return;
+      var d = byId(EQ_DOSES, b.getAttribute('data-id'));
+      if(!d) return;
+      var act = b.getAttribute('data-act');
+      if(act === 'take'){
+        if(eq.missing === d.id) closeMiss();
+        d.status = 'taken';
+        d.at = timeNow();
+        renderDoses(d.id, 'undo');
+        say(d.med + ' marked taken. ' + adherenceLine());
+      } else if(act === 'undo'){
+        d.status = 'due';
+        delete d.at;
+        renderDoses(d.id, 'take');
+        say(d.med + ' is due again. ' + adherenceLine());
+      } else if(act === 'miss'){
+        openMiss(d);
+      }
+    });
+
+    mShare.addEventListener('click', function(){
+      mShare.setAttribute('aria-checked', mShare.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
+    });
+
+    $('#mSave').addEventListener('click', function(){
+      var d = byId(EQ_DOSES, eq.missing),
+          picked = $('input:checked', mReasons);
+      if(!d) return;
+      if(!picked){
+        mErr.classList.add('on');
+        $('input', mReasons).focus();
+        return;
+      }
+      d.status     = 'missed';
+      d.reason     = picked.value;
+      d.note       = mNote.value.trim();
+      d.shared     = mShare.getAttribute('aria-checked') === 'true';
+      d.reportedAt = timeNow();
+      closeMiss();
+      renderDoses(d.id, 'miss');
+      say('Missed dose saved' + (d.shared ? ' and shared with your care team. ' : '. ') + adherenceLine());
+    });
+
+    $('#mCancel').addEventListener('click', cancelMiss);
+    mMiss.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ e.stopPropagation(); cancelMiss(); }
+    });
+  }
+
+  /* ---- B: barriers check-in ---- */
+  var ckBarriers = $('#ckBarriers'),
+      ckSend     = $('#ckSend'),
+      ckNote     = $('#ckNote');
+
+  if(ckBarriers){
+    BARRIERS.forEach(function(b){
+      var lab = el('label'), inp = el('input');
+      inp.type = 'checkbox';
+      inp.name = 'ckBarrier';
+      inp.value = b.id;
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(b.label));
+      ckBarriers.appendChild(lab);
+    });
+
+    ckBarriers.addEventListener('change', function(){
+      ckSend.disabled = !$('input:checked', ckBarriers);
+    });
+
+    ckSend.addEventListener('click', function(){
+      var ids = $$('input:checked', ckBarriers).map(function(i){ return i.value; });
+      if(!ids.length) return;
+      eq.barrierLog.push({ids:ids, note:ckNote.value.trim(), at:timeNow()});
+      $$('input', ckBarriers).forEach(function(i){ i.checked = false; });
+      ckNote.value = '';
+      ckSend.disabled = true;
+      $('#ckForm').hidden = true;
+      $('#ckDone').hidden = false;
+      $('#ckDoneMsg').focus();
+      renderTeam();
+    });
+
+    $('#ckAgain').addEventListener('click', function(){
+      $('#ckDone').hidden = true;
+      $('#ckForm').hidden = false;
+      $('input', ckBarriers).focus();
+    });
+  }
+
+  /* Requesting the low refill clears the low-stock tile and tells the care team. */
   var mRefill = $('#mRefill');
   if(mRefill){
     mRefill.addEventListener('click', function(){
       mRefill.textContent = 'Requested ✓';
       mRefill.disabled = true;
       if(mLow) mLow.textContent = '0';
+      eq.refillAt = timeNow();
+      renderTeam();
+      say('Refill requested for Atorvastatin.');
+    });
+  }
+
+  /* ---- C: the care team's view ---- */
+  function teamRows(){
+    var live = [], who = 'Alex (demo patient)';
+    EQ_DOSES.forEach(function(d){
+      if(d.status !== 'missed' || !d.shared) return;
+      var r = byId(MISS_REASONS, d.reason);
+      live.push({id:'m-' + d.id, who:who, when:'Today, ' + d.reportedAt,
+                 issue:'Missed dose: ' + d.med + ', ' + d.time,
+                 det:'Reason given: ' + r.label + (d.note ? ' · Note: “' + d.note + '”' : ''),
+                 act:r.act, live:true});
+    });
+    eq.barrierLog.forEach(function(rep, i){
+      rep.ids.forEach(function(id){
+        var b = byId(BARRIERS, id);
+        live.push({id:'b-' + i + '-' + id, who:who, when:'Today, ' + rep.at,
+                   issue:'Barrier: ' + b.label,
+                   det:rep.note ? 'Note: “' + rep.note + '”' : 'Reported in the check-in',
+                   act:b.act, live:true});
+      });
+    });
+    if(eq.refillAt){
+      live.push({id:'r-ator', who:who, when:'Today, ' + eq.refillAt,
+                 issue:'Refill request: Atorvastatin 20 mg', det:'6 pills left, no refills on file',
+                 act:'Ask the prescriber for a renewal', live:true});
+    }
+    return live.concat(EQ_SAMPLE_ROWS);
+  }
+
+  function renderTeam(focusId){
+    if(!tList) return;
+    var rows = teamRows(), a = adherence();
+    $('#tOpen').textContent = rows.filter(function(r){ return !eq.contacted[r.id]; }).length;
+    $('#tAlex').textContent = a.percent + '%';
+    $('#tNew').textContent  = rows.filter(function(r){ return r.live; }).length;
+
+    tList.textContent = '';
+    rows.forEach(function(r){
+      var done = !!eq.contacted[r.id],
+          row  = el('div', 'eq-row' + (r.live ? ' live' : '') + (done ? ' done' : ''));
+
+      var who = el('div', 'eq-who');
+      who.appendChild(el('b', '', r.who));
+      who.appendChild(el('small', '', r.when));
+      if(r.live) who.appendChild(el('span', 'pill', 'New'));
+
+      var what = el('div', 'eq-what'), issue = el('span', '', r.issue);
+      issue.id = 'eqi-' + r.id;
+      what.appendChild(issue);
+      what.appendChild(el('small', '', r.det));
+
+      var step = el('div', 'eq-step');
+      step.appendChild(el('span', 'label', 'Suggested step'));
+      step.appendChild(el('span', '', r.act));
+
+      var btn = el('button', 'btn btn-sm' + (done ? ' btn-ghost' : ''), done ? 'Contacted ✓' : 'Mark contacted');
+      btn.type = 'button';
+      btn.setAttribute('data-row', r.id);
+      btn.setAttribute('aria-describedby', issue.id);
+
+      row.appendChild(who);
+      row.appendChild(what);
+      row.appendChild(step);
+      row.appendChild(btn);
+      tList.appendChild(row);
+    });
+
+    if(focusId){
+      var f = tList.querySelector('[data-row="' + focusId + '"]');
+      if(f) f.focus();
+    }
+  }
+
+  if(tList){
+    tList.addEventListener('click', function(e){
+      var b = e.target.closest('button[data-row]');
+      if(!b) return;
+      var id = b.getAttribute('data-row');
+      eq.contacted[id] = !eq.contacted[id];
+      renderTeam(id);
     });
   }
 
@@ -577,7 +951,7 @@
   /* ============================================================
      BOOT
      ============================================================ */
-  refreshAdherence();
+  renderDoses();   /* Equinox: draws the schedule, the tiles and the care team view */
 
   window.addEventListener('hashchange', function(){
     show(location.hash.replace('#', ''));

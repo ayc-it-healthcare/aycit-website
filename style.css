@@ -259,9 +259,11 @@ a{color:inherit;text-decoration:none}
 .btn[disabled]{opacity:.5;cursor:default;pointer-events:none}
 
 /* ============================================================
-   MERIDIAN PRODUCT DEMOS
-   The storefront switcher and the medications screen. All
-   state is in-memory; see site.js.
+   MERIDIAN AND EQUINOX PRODUCT DEMOS
+   The Meridian storefront switcher and the Equinox medications
+   screen. All state is in-memory; see site.js. The Equinox-only
+   pieces (missed-dose panel, check-in, care team view) are in
+   the EQUINOX section further down.
    ============================================================ */
 .demo{
   background:var(--card);border:1px solid var(--rule);border-radius:18px;
@@ -461,7 +463,7 @@ footer{border-top:1px solid var(--rule);margin-top:8px}
 .svc-go + .svc-go{margin-top:0;padding-top:6px}
 .svc-go:hover{color:var(--teal-d);text-decoration:underline}
 
-#ind-pharmacy,#svc-research,#svc-dev,#demo-fields,#demo-meds{scroll-margin-top:66px}
+#ind-pharmacy,#svc-research,#svc-dev,#demo-fields,#demo-meds,#eq-checkin,#eq-team{scroll-margin-top:66px}
 /* header (66px) plus the sticky practice bar, which wraps to more lines as the window narrows */
 #demo-wf,#demo-db,#demo-ai{scroll-margin-top:122px}
 @media(max-width:1000px){#demo-wf,#demo-db,#demo-ai{scroll-margin-top:170px}}
@@ -477,6 +479,74 @@ footer{border-top:1px solid var(--rule);margin-top:8px}
 }
 .checks label:has(input:checked){background:var(--teal-l);border-color:var(--teal);color:var(--teal-d)}
 .checks input{width:15px;height:15px;padding:0;margin:0;flex-shrink:0;accent-color:var(--teal)}
+
+/* ============================================================
+   EQUINOX — medication adherence tracker
+   Built on the medications screen above (.tiles, .dose, .panel)
+   plus the contact form's .checks chips and the workflow
+   demo's .switch.
+   ============================================================ */
+.xref{margin-top:16px;font-size:15px;color:var(--slate)}
+.xref a{color:var(--teal);font-weight:700}
+.xref a:hover{color:var(--teal-d);text-decoration:underline}
+
+/* -- dose rows: due, taken, missed -- */
+.dose.missed{background:var(--coral);border-color:#F2CFC6}
+.dose.reporting{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.dose-main .pill{display:inline-block;margin-top:6px}
+.dose-acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.eq-btn{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;padding:0;cursor:pointer;
+  display:grid;place-items:center;border:1.5px solid var(--rule-2);background:var(--card);
+  transition:background .16s,border-color .16s,color .16s;
+}
+.eq-btn svg{width:15px;height:15px}
+.eq-btn.take{color:var(--go)}
+.eq-btn.take:hover{background:var(--go);border-color:var(--go);color:#fff}
+.eq-btn.miss{color:var(--coral-ink)}
+.eq-btn.miss:hover{background:var(--coral);border-color:var(--coral-ink)}
+
+/* -- missed-dose panel, opened under its row -- */
+.miss-panel{
+  border:1px solid var(--teal);border-radius:var(--r-s);background:var(--card);
+  padding:16px 18px;margin:0 0 12px;box-shadow:0 0 0 3px var(--teal-l);
+}
+.miss-title{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:2px}
+.miss-title:focus{outline:none}
+.miss-sub{font-size:13.5px;color:var(--slate);margin-bottom:14px}
+.miss-panel .checks{margin-bottom:4px}
+.miss-panel .err{margin:0 0 12px}
+#sheet-equinox .field textarea{min-height:64px}
+.share-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 0;margin-bottom:12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+}
+.share-row b{display:block;font-size:14.5px}
+.share-row span{font-size:13px;color:var(--slate)}
+.miss-safety{font-size:13px;color:var(--slate);margin-bottom:12px}
+.miss-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* -- check-in and care team view -- */
+#eq-checkin .notes{align-content:start}
+#ckDoneMsg{margin-top:0}
+#ckDoneMsg:focus{outline:none}
+.eq-note{font-size:13px;color:var(--slate);margin-top:12px;line-height:1.5}
+.eq-h4{font-family:var(--serif);font-size:21px;font-weight:700;margin-bottom:14px}
+.eq-list{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.eq-row{
+  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr) auto;
+  gap:16px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule);
+}
+.eq-row:last-child{border-bottom:0}
+.eq-row.live{background:var(--teal-l)}
+.eq-row.done .eq-what,.eq-row.done .eq-step{color:var(--slate)}
+.eq-who b{display:block;font-size:14.5px}
+.eq-who small,.eq-what small{display:block;font-size:12.5px;color:var(--slate);margin-top:2px;line-height:1.4}
+.eq-who .pill{display:inline-block;margin-top:5px}
+.eq-what{font-size:14.5px;line-height:1.4}
+.eq-step{font-size:13.5px;line-height:1.4}
+.eq-step .label{display:block;font-size:9.5px;margin-bottom:3px}
+.eq-row .btn{white-space:nowrap}
 
 /* ============================================================
    LIVE DEMOS — automation, dashboard, intelligence
@@ -706,11 +776,19 @@ footer{border-top:1px solid var(--rule);margin-top:8px}
   .nav a{padding:12px 14px}
   .block{padding:48px 0}
   .index-row{grid-template-columns:60px 1fr auto;padding:15px 16px;gap:12px}
+  .eq-row{grid-template-columns:1fr;gap:8px}
+  .eq-row .btn{justify-self:start}
 }
 @media(max-width:560px){
   .stats{grid-template-columns:1fr}
   .row-2{grid-template-columns:1fr}
   .mf-seg button{padding:6px 11px;font-size:13px}
+  /* Equinox dose rows: the time moves under the name so the name keeps one line */
+  #sheet-equinox .dose{display:grid;grid-template-columns:9px minmax(0,1fr) auto;column-gap:12px;row-gap:3px}
+  #sheet-equinox .dose-dot{grid-column:1;grid-row:1 / span 2}
+  #sheet-equinox .dose-main{grid-column:2;grid-row:1}
+  #sheet-equinox .dose-time{grid-column:2;grid-row:2;font-size:12.5px}
+  #sheet-equinox .dose-acts{grid-column:3;grid-row:1 / span 2}
   .labelblock{grid-template-columns:1fr}
   .lb{border-right:0;border-bottom:1px solid var(--rule)}
   .lb:last-child{border-bottom:0}

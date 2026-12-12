@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202612111725">
 </head>
 <body>
 
@@ -32,6 +32,10 @@
     <symbol id="i-check" viewBox="0 0 24 24">
       <path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3.2"
             stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round"/>
     </symbol>
     <symbol id="i-research" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -129,6 +133,7 @@
     <a href="#industries" data-nav="industries">Industries</a>
     <a href="#demos" data-nav="demos">Demos</a>
     <a href="#meridian" data-nav="meridian">Meridian</a>
+    <a href="#equinox" data-nav="equinox">Equinox</a>
     <a href="#partner" data-nav="partner">Contact</a>
   </nav>
 </header>
@@ -167,7 +172,9 @@
         <span class="index-title">Live demos<small>Automation, dashboards and intelligence, running — try them</small></span><span class="index-go">→</span></a>
       <a class="index-row" href="#meridian"><span class="index-no">AYC-005</span>
         <span class="index-title">Meridian<small>Our patient app, set up for every field — try it</small></span><span class="index-go">→</span></a>
-      <a class="index-row" href="#partner"><span class="index-no">AYC-006</span>
+      <a class="index-row" href="#equinox"><span class="index-no">AYC-006</span>
+        <span class="index-title">Equinox<small>Our medication adherence tracker: doses, missed-dose reasons, barriers — try it</small></span><span class="index-go">→</span></a>
+      <a class="index-row" href="#partner"><span class="index-no">AYC-007</span>
         <span class="index-title">Contact<small>For healthcare organizations, research teams and patients</small></span><span class="index-go">→</span></a>
     </div>
   </div>
@@ -414,11 +421,13 @@
         <p>Independent pharmacies compete with chains and mail order on convenience. We help them keep patients with research into what those patients need, and an app under the pharmacy's own name.</p>
         <ul>
           <li>Patient and prescriber needs research</li>
-          <li>The Meridian app: refills, reminders, adherence</li>
+          <li>The Meridian app: refills, reminders, delivery</li>
+          <li>Equinox adherence tracking: doses, missed-dose reasons, barriers</li>
           <li>Refill, adherence and prior-auth workflows</li>
           <li>Dashboards on fills, adherence and turnaround</li>
         </ul>
         <a class="svc-go" href="#meridian">See Meridian →</a>
+        <a class="svc-go" href="#equinox">See Equinox →</a>
       </div>
 
       <div class="svc ind">
@@ -656,6 +665,7 @@
     <p class="label" style="margin-bottom:18px">AYC-005 &nbsp;·&nbsp; Meridian</p>
     <h1 class="h1 h1-sheet">Meridian: one patient app for every field.</h1>
     <p class="lede">Meridian is the patient app we build on. Each organization gets its own storefront under its own name, and its field decides what patients see: a hospital's discharge plan, a physical therapist's home exercises, a lab's results and prep instructions, a pharmacy's refills. Everything below works on sample data, not real patients.</p>
+    <p class="xref">Medications in Meridian run on <a href="#equinox">Equinox, our adherence tracker →</a></p>
   </div>
 
   <!-- ---- DEMO A: one app, every field ----
@@ -692,15 +702,39 @@
     </div>
   </div>
 
-  <!-- ---- DEMO B: medications and adherence ---- -->
-  <div class="block rv" data-sec="2" id="demo-meds">
-    <div class="block-head"><span class="label">B &nbsp;/&nbsp; Medications &amp; adherence</span><span class="rule-line"></span></div>
+  <div class="block rv" data-sec="2">
+    <div class="cta-band">
+      <h3>Want Meridian under your name, set up for your field?</h3>
+      <a href="#partner" class="btn">Talk to us</a>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ============ EQUINOX ============
+     The medication adherence tracker. It is the Medications tab in
+     Meridian; the dose rows, miss reasons and barriers come from
+     EQ_DOSES, MISS_REASONS and BARRIERS in site.js, which mirror
+     meridian-app/src/data/seed.ts. -->
+<section class="sheet" id="sheet-equinox" data-sheet="equinox">
+<div class="col">
+
+  <div class="block" data-sec="0" style="padding-top:56px">
+    <p class="label" style="margin-bottom:18px">AYC-006 &nbsp;·&nbsp; Equinox</p>
+    <h1 class="h1 h1-sheet">Equinox: medication adherence, tracked.</h1>
+    <p class="lede">Equinox is our medication adherence tracker. Patients mark each dose as they take it, say why a dose was missed, and tell their care team what makes their medicines hard to take. The care team sees the same record, with a suggested next step for each report. Equinox is the Medications tab in Meridian, for pharmacies, clinics, urgent care, dental and home health. Everything below works on sample data, not real patients.</p>
+  </div>
+
+  <!-- ---- A: today's doses ---- -->
+  <div class="block rv" data-sec="1" id="demo-meds">
+    <div class="block-head"><span class="label">A &nbsp;/&nbsp; Today's doses</span><span class="rule-line"></span></div>
 
     <div class="demo">
       <div class="demo-bar">
         <span class="dot"></span>
-        <span class="label">Meridian &nbsp;·&nbsp; Medications</span>
-        <span class="demo-hint">Tap any circle to mark a dose taken</span>
+        <span class="label">Equinox &nbsp;·&nbsp; Today</span>
+        <span class="demo-hint">✓ marks a dose taken, ✕ reports a missed one</span>
       </div>
       <div class="demo-body">
         <div class="demo-head">
@@ -715,9 +749,9 @@
             <div class="tile-s" id="mTaken">2 of 6 taken</div>
           </div>
           <div class="tile">
-            <div class="tile-l">Active medications</div>
-            <div class="tile-n">5</div>
-            <div class="tile-s">across 5 conditions</div>
+            <div class="tile-l">Missed today</div>
+            <div class="tile-n" id="mMissed">0</div>
+            <div class="tile-s" id="mMissedS">none reported</div>
           </div>
           <div class="tile warm">
             <div class="tile-l">Low stock alerts</div>
@@ -729,54 +763,30 @@
         <div class="sched-grid">
           <div class="sched">
             <h4>Today's Schedule</h4>
-            <div id="mSched">
-              <div class="dose taken" data-dose>
-                <span class="dose-dot" style="background:var(--m1)"></span>
-                <span class="dose-main"><span class="dose-name">Levothyroxine 50 mcg</span>
-                  <span class="dose-cond">Hypothyroidism</span></span>
-                <span class="dose-time">7:00 AM</span>
-                <button class="dose-check" aria-pressed="true" aria-label="Levothyroxine 50 mcg at 7:00 AM">
-                  <svg aria-hidden="true"><use href="#i-check"/></svg></button>
+            <div id="mSched"></div>
+
+            <!-- Opens under the dose being reported. Inline rather than a dialog,
+                 so the row stays in view while the patient answers. -->
+            <div class="miss-panel" id="mMiss" role="group" aria-labelledby="mMissTitle" hidden>
+              <h5 class="miss-title" id="mMissTitle" tabindex="-1">Report a missed dose</h5>
+              <p class="miss-sub" id="mMissMed">—</p>
+              <fieldset class="checks">
+                <legend>What happened?</legend>
+                <div id="mReasons"></div>
+              </fieldset>
+              <p class="err" id="mReasonErr" role="alert">Choose what happened.</p>
+              <div class="field">
+                <label for="mNote">Add a note (optional)</label>
+                <textarea id="mNote" rows="2"></textarea>
               </div>
-              <div class="dose" data-dose>
-                <span class="dose-dot" style="background:var(--m2)"></span>
-                <span class="dose-main"><span class="dose-name">Omeprazole 20 mg</span>
-                  <span class="dose-cond">Acid Reflux</span></span>
-                <span class="dose-time">7:30 AM</span>
-                <button class="dose-check" aria-pressed="false" aria-label="Omeprazole 20 mg at 7:30 AM">
-                  <svg aria-hidden="true"><use href="#i-check"/></svg></button>
+              <div class="share-row">
+                <div><b id="mShareLabel">Share with my care team</b><span>They can follow up if you need help.</span></div>
+                <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="mShareLabel" id="mShare"></button>
               </div>
-              <div class="dose taken" data-dose>
-                <span class="dose-dot" style="background:var(--m3)"></span>
-                <span class="dose-main"><span class="dose-name">Lisinopril 10 mg</span>
-                  <span class="dose-cond">Blood Pressure</span></span>
-                <span class="dose-time">8:00 AM</span>
-                <button class="dose-check" aria-pressed="true" aria-label="Lisinopril 10 mg at 8:00 AM">
-                  <svg aria-hidden="true"><use href="#i-check"/></svg></button>
-              </div>
-              <div class="dose" data-dose>
-                <span class="dose-dot" style="background:var(--m4)"></span>
-                <span class="dose-main"><span class="dose-name">Metformin 500 mg</span>
-                  <span class="dose-cond">Type 2 Diabetes</span></span>
-                <span class="dose-time">8:00 AM</span>
-                <button class="dose-check" aria-pressed="false" aria-label="Metformin 500 mg at 8:00 AM">
-                  <svg aria-hidden="true"><use href="#i-check"/></svg></button>
-              </div>
-              <div class="dose" data-dose>
-                <span class="dose-dot" style="background:var(--m4)"></span>
-                <span class="dose-main"><span class="dose-name">Metformin 500 mg</span>
-                  <span class="dose-cond">Type 2 Diabetes</span></span>
-                <span class="dose-time">6:00 PM</span>
-                <button class="dose-check" aria-pressed="false" aria-label="Metformin 500 mg at 6:00 PM">
-                  <svg aria-hidden="true"><use href="#i-check"/></svg></button>
-              </div>
-              <div class="dose" data-dose>
-                <span class="dose-dot" style="background:var(--m5)"></span>
-                <span class="dose-main"><span class="dose-name">Atorvastatin 20 mg</span>
-                  <span class="dose-cond">Cholesterol</span></span>
-                <span class="dose-time">9:00 PM</span>
-                <button class="dose-check" aria-pressed="false" aria-label="Atorvastatin 20 mg at 9:00 PM">
-                  <svg aria-hidden="true"><use href="#i-check"/></svg></button>
+              <p class="miss-safety">Not sure what to do about the missed dose? Ask before taking extra.</p>
+              <div class="miss-actions">
+                <button type="button" class="btn btn-sm" id="mSave">Save report</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="mCancel">Cancel</button>
               </div>
             </div>
           </div>
@@ -804,13 +814,93 @@
           </div>
         </div>
 
+        <p class="sr-only" id="eqStatus" role="status" aria-live="polite"></p>
       </div>
     </div>
   </div>
 
-  <div class="block rv" data-sec="3">
+  <!-- ---- B: barriers check-in ---- -->
+  <div class="block rv" data-sec="2" id="eq-checkin">
+    <div class="block-head"><span class="label">B &nbsp;/&nbsp; Check-in</span><span class="rule-line"></span></div>
+
+    <div class="demo">
+      <div class="demo-bar">
+        <span class="dot"></span>
+        <span class="label">Equinox &nbsp;·&nbsp; Check-in</span>
+        <span class="demo-hint">Pick anything that gets in the way, then send it</span>
+      </div>
+      <div class="demo-body">
+        <div class="two">
+          <div>
+            <div id="ckForm">
+              <h3 class="h3" style="margin-bottom:6px">Is anything getting in the way?</h3>
+              <p class="body-copy" style="margin-bottom:16px">Pick anything that makes it hard to take your medications.</p>
+              <fieldset class="checks">
+                <legend class="sr-only">What gets in the way</legend>
+                <div id="ckBarriers"></div>
+              </fieldset>
+              <div class="field">
+                <label for="ckNote">Anything else? (optional)</label>
+                <textarea id="ckNote" rows="2"></textarea>
+              </div>
+              <button type="button" class="btn" id="ckSend" disabled>Send to my care team</button>
+            </div>
+            <div id="ckDone" hidden>
+              <p class="sent ok on" id="ckDoneMsg" tabindex="-1">Shared with your care team. Someone will review your answers and follow up.</p>
+              <p class="eq-note">Demo: nothing was sent. The report appears in the care team view below.</p>
+              <button type="button" class="btn btn-ghost btn-sm" id="ckAgain" style="margin-top:14px">Check in again</button>
+            </div>
+          </div>
+          <div class="notes">
+            <div class="note"><h4>Every answer has a next step</h4>
+              <p>Each barrier reaches the care team with a suggested step: reminders for forgotten doses, a cost review, a call about side effects, delivery when getting there is hard.</p></div>
+            <div class="note"><h4>Short on purpose</h4>
+              <p>Eight choices and an optional note. A check-in patients will actually finish tells the team more than a long survey nobody returns.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- C: the care team's view ---- -->
+  <div class="block rv" data-sec="3" id="eq-team">
+    <div class="block-head"><span class="label">C &nbsp;/&nbsp; What the care team sees</span><span class="rule-line"></span></div>
+
+    <div class="demo">
+      <div class="demo-bar">
+        <span class="dot"></span>
+        <span class="label">Equinox &nbsp;·&nbsp; Care team view</span>
+        <span class="demo-hint">Fills in as Alex reports doses and barriers above</span>
+      </div>
+      <div class="demo-body">
+        <div class="tiles">
+          <div class="tile accent">
+            <div class="tile-l">Open follow-ups</div>
+            <div class="tile-n" id="tOpen">2</div>
+            <div class="tile-s">reports not yet contacted</div>
+          </div>
+          <div class="tile">
+            <div class="tile-l">Alex today</div>
+            <div class="tile-n" id="tAlex">33%</div>
+            <div class="tile-s">of doses taken</div>
+          </div>
+          <div class="tile warm">
+            <div class="tile-l">New from Alex</div>
+            <div class="tile-n" id="tNew">0</div>
+            <div class="tile-s">missed doses, barriers and refills</div>
+          </div>
+        </div>
+
+        <h4 class="eq-h4">Needs follow-up</h4>
+        <div class="eq-list" id="tList"></div>
+        <p class="eq-note">Sample patients, fictional. A missed dose reaches this list only when the patient leaves "Share with my care team" on.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block rv" data-sec="4">
     <div class="cta-band">
-      <h3>Want Meridian under your name, set up for your field?</h3>
+      <h3>Want Equinox in your patients' hands?</h3>
       <a href="#partner" class="btn">Talk to us</a>
     </div>
   </div>
@@ -823,7 +913,7 @@
 <div class="col">
 
   <div class="block" data-sec="0" style="padding-top:56px">
-    <p class="label" style="margin-bottom:18px">AYC-006 &nbsp;·&nbsp; Contact</p>
+    <p class="label" style="margin-bottom:18px">AYC-007 &nbsp;·&nbsp; Contact</p>
     <h1 class="h1 h1-sheet">Tell us what you're trying to solve.</h1>
     <p class="lede">Healthcare organizations and research teams get a reply within one business day and a call to scope the question. Patients get told whether their provider already works with us.</p>
   </div>
@@ -959,12 +1049,12 @@
     <div class="lb"><span class="label">Issued</span><span class="lb-val" id="lbDate">—</span></div>
   </div>
   <div class="colophon">
-    <span class="label">© <span id="yr">2026</span> AYC IT Healthcare · Healthcare research &amp; technical development · Meridian is an AYC IT product</span>
+    <span class="label">© <span id="yr">2026</span> AYC IT Healthcare · Healthcare research &amp; technical development · Meridian and Equinox are AYC IT products</span>
     <span class="label">Prototype · demos use synthetic sample data</span>
   </div>
 </footer>
 
-<script src="site.js"></script>
-<script src="analytics.js"></script>
+<script src="site.js?v=202612111725"></script>
+<script src="analytics.js?v=202612111725"></script>
 </body>
 </html>
