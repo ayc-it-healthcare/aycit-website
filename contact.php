@@ -67,14 +67,19 @@ $name     = field('name', 120);
 $email    = field('email', 200);
 $city     = field('city', 120);
 $org      = field('organization', 160);
+$message  = field('message', 5000);
 
-if ($name === '' || $city === '') {
+/* The bio-link page (aycit.org/links) sends a short message: name, email
+   and message, with no city or organization. */
+$short = field('form', 20) === 'links';
+
+if ($name === '' || ($short ? $message === '' : $city === '')) {
     fail('Please complete the required fields.');
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     fail('Please enter a valid email address.');
 }
-if ($audience === 'provider' && $org === '') {
+if (!$short && $audience === 'provider' && $org === '') {
     fail("Please tell us the organization's name.");
 }
 
@@ -82,23 +87,27 @@ $lines = array(
     'Audience:  ' . ($audience === 'patient' ? 'Patient' : 'Provider'),
     'Name:      ' . $name,
     'Email:     ' . $email,
-    'Phone:     ' . field('phone', 60),
-    'City:      ' . $city,
 );
 
-if ($audience === 'provider') {
-    $lines[] = 'Organization: ' . $org;
-    $lines[] = 'Type:      ' . field('orgtype', 60);
-    $lines[] = 'Systems:   ' . field('system', 200);
-    $lines[] = 'Interests: ' . listField('interest');
+if ($short) {
+    $lines[] = 'Source:    aycit.org/links (bio-link message)';
 } else {
-    $lines[] = 'Their provider: ' . field('yourprovider', 160);
+    $lines[] = 'Phone:     ' . field('phone', 60);
+    $lines[] = 'City:      ' . $city;
+    if ($audience === 'provider') {
+        $lines[] = 'Organization: ' . $org;
+        $lines[] = 'Type:      ' . field('orgtype', 60);
+        $lines[] = 'Systems:   ' . field('system', 200);
+        $lines[] = 'Interests: ' . listField('interest');
+    } else {
+        $lines[] = 'Their provider: ' . field('yourprovider', 160);
+    }
+    $lines[] = 'Reference: ' . field('ref', 40);
 }
 
-$lines[] = 'Reference: ' . field('ref', 40);
 $lines[] = '';
 $lines[] = 'MESSAGE';
-$lines[] = field('message', 5000) !== '' ? field('message', 5000) : '(none)';
+$lines[] = $message !== '' ? $message : '(none)';
 $lines[] = '';
 $lines[] = '--';
 /* The path shows whether this came from the live site or /preview/. */
@@ -106,7 +115,7 @@ $lines[] = 'Sent from ' . ($_SERVER['HTTP_HOST'] ?? 'the site') . ($_SERVER['SCR
 
 $body = implode("\n", $lines);
 
-$subject = $SUBJECT . ' - ' . headerSafe($audience === 'patient' ? $name : $org);
+$subject = $SUBJECT . ' - ' . headerSafe($audience === 'patient' || $org === '' ? $name : $org);
 
 $headers = implode("\r\n", array(
     'From: AYC IT Enquiries <' . $FROM . '>',

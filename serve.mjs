@@ -72,7 +72,10 @@ http.createServer(async (req, res) => {
 
     const file = resolve(join(ROOT, path));
     if (file !== ROOT && !file.startsWith(ROOT + sep)) return send(res, 404, 'Not found');
-    if (!(await stat(file).catch(() => null))?.isFile()) return send(res, 404, 'Not found');
+    const info = await stat(file).catch(() => null);
+    /* /links -> /links/, the way Apache's DirectorySlash does it live */
+    if (info?.isDirectory()) { res.writeHead(301, { Location: url.pathname + '/' + url.search }); return res.end(); }
+    if (!info?.isFile()) return send(res, 404, 'Not found');
 
     const type = TYPES[extname(file).toLowerCase()] || 'application/octet-stream';
     send(res, 200, req.method === 'HEAD' ? '' : await readFile(file), type);

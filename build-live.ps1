@@ -62,6 +62,8 @@ try {
   Add-Text 'sitemap.xml' $sitemap
   foreach ($f in '.htaccess', 'robots.txt', 'style.css', 'site.js', 'analytics.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
   Get-ChildItem (Join-Path $src 'assets') -File | ForEach-Object { Add-File ('assets/' + $_.Name) $_.FullName }
+  # aycit.org/links: the bio-link page. noindex, not in the sitemap, not linked from the site.
+  foreach ($f in 'index.html', '.htaccess') { Add-File ('links/' + $f) (Join-Path $src "links\$f") }
 } finally {
   $archive.Dispose()
   $fs.Dispose()

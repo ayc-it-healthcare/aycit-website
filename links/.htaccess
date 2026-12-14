@@ -1,0 +1,5 @@
+# aycit.org/links — the bio-link page for Instagram, X and TikTok.
+# Reachable by its URL only: keep it out of search results.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex"
+</IfModule>
