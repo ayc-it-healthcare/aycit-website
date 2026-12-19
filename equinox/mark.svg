@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Equinox">
+  <!-- The Equinox mark (variant B), the same drawing as assets/brand/mark.html, on its slate square. -->
+  <rect width="200" height="200" rx="44" fill="#374655"/>
+  <g transform="translate(100 100) scale(0.86) translate(-100 -100)">
+    <g transform="rotate(-45 100 100)">
+      <path d="M100 65 H140 A35 35 0 0 1 140 135 H100 Z" fill="#8198AA"/>
+      <rect x="25" y="65" width="150" height="70" rx="35" stroke="#EFF6F3" stroke-width="13"/>
+      <path d="M100 65 V135" stroke="#EFF6F3" stroke-width="13"/>
+    </g>
+    <circle cx="53" cy="53" r="10" fill="#EFF6F3"/>
+    <circle cx="147" cy="147" r="10" fill="#EFF6F3"/>
+  </g>
+</svg>

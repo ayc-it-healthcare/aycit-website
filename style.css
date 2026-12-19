@@ -447,6 +447,8 @@ footer{border-top:1px solid var(--rule);margin-top:8px}
 .lb-val strong{font-family:var(--sans);font-weight:700;font-size:14.5px;letter-spacing:-.01em}
 .colophon{max-width:1180px;margin:0 auto;padding:16px var(--pad);
   border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.colophon a{text-decoration:underline;text-underline-offset:2px}
+.colophon a:hover{color:var(--ink)}
 
 /* ============================================================
    ALL-HEALTHCARE PAGES

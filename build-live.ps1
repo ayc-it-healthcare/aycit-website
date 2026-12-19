@@ -60,10 +60,18 @@ function Add-File($name, $path) {
 try {
   Add-Text 'index.html'  $html
   Add-Text 'sitemap.xml' $sitemap
-  foreach ($f in '.htaccess', 'robots.txt', 'style.css', 'site.js', 'analytics.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
+  foreach ($f in '.htaccess', 'robots.txt', 'app-ads.txt', 'style.css', 'site.js', 'analytics.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
   Get-ChildItem (Join-Path $src 'assets') -File | ForEach-Object { Add-File ('assets/' + $_.Name) $_.FullName }
   # aycit.org/links: the bio-link page. noindex, not in the sitemap, not linked from the site.
   foreach ($f in 'index.html', '.htaccess') { Add-File ('links/' + $f) (Join-Path $src "links\$f") }
+  # aycit.org/equinox: the Equinox app's privacy policy, terms, cookies, health data notice, support and
+  # account-deletion pages. Generated from equinox\legal\*.md by equinox\legal\build-legal.mjs.
+  # Apple and Google link to these, so they must stay live.
+  Add-File 'equinox/index.html' (Join-Path $src 'equinox\index.html')
+  Add-File 'equinox/mark.svg'   (Join-Path $src 'equinox\mark.svg')
+  foreach ($d in 'privacy', 'terms', 'cookies', 'health-data', 'support', 'delete-account') {
+    Add-File ('equinox/' + $d + '/index.html') (Join-Path $src "equinox\$d\index.html")
+  }
 } finally {
   $archive.Dispose()
   $fs.Dispose()
