@@ -1,12 +1,13 @@
 # AYC IT Healthcare website
 
-The static site served at [aycit.org](https://aycit.org). Hand-written HTML, CSS and JavaScript, a single page with a hash router, and no build step. `contact.php` handles the contact form.
+The static site served at [aycit.org](https://aycit.org). Hand-written HTML, CSS and JavaScript with no build step. Seven pages: `/`, `/services/`, `/industries/`, `/demos/`, `/meridian/`, `/equinox/` and `/contact/`. Old `#hash` links on the home page redirect to them. `contact.php` handles the contact form.
 
 ## Working on it
 
 - Local preview: `node serve.mjs`, then open http://localhost:8080
-- Live deploy package: `powershell -ExecutionPolicy Bypass -File build-live.ps1` writes `..\aycit-deploy-YYYYMMDD.zip`. It adds `?v=` stamps to the CSS and JS and today's date to the sitemap. Extract the zip over the aycit.org document root in cPanel, then check that the live site does not send `noindex`.
-- Hidden preview package: `build-preview.ps1` writes `..\aycit-preview-YYYYMMDD.zip` for the `/preview/` folder only. Never extract it at the root.
+- Live deploy package: `powershell -ExecutionPolicy Bypass -File build-live.ps1` writes `..\aycit-deploy-YYYYMMDD.zip`. It adds `?v=` stamps to the CSS and JS on every page and today's date to the sitemap. A new page goes in its `$pages` list and in `sitemap.xml`. Extract the zip over the aycit.org document root in cPanel, then check that the live site does not send `noindex`.
+- `build-preview.ps1` only handled the old one-page site, so it now stops with a message. Preview locally instead.
+- Equinox app pages: `equinox/privacy`, `terms`, `cookies`, `health-data`, `support` and `delete-account` are generated from the app's legal text, so don't edit them here. The App Store and the app link to them and to `/equinox/`, so those addresses can't change.
 - Bio-link page: `links/index.html` is served at aycit.org/links for the Instagram, X and TikTok bios. It is noindex, left out of the sitemap and not linked from the site. Its message form posts to `contact.php` as `form=links`.
 - Testing `contact.php`: run `php -S 127.0.0.1:8092 -d SMTP=127.0.0.1 -d smtp_port=2525 -d sendmail_from=contact@aycit.org` against a local SMTP catcher, so nothing is sent. The host runs PHP 8.2.
 
@@ -27,5 +28,8 @@ Each commit is one saved version of the site, dated when that version was made. 
 | 2026-12-11 | `deploy-20261211` | Equinox tab: medication adherence tracker |
 | 2026-12-14 | `deploy-20261214` | Bio-link page at /links with a message form |
 | 2026-12-14 | | Source tree |
+| 2026-12-18 | `deploy-20261218` | Equinox app pages: privacy, terms, support and more |
+| 2026-12-21 | `deploy-20261221` | Seven real pages for search, replacing the hash router |
+| 2026-12-21 | | Source tree |
 
 The bcrypt password hashes in the two preview versions are replaced with `$2y$12$REDACTED` in this repository.
