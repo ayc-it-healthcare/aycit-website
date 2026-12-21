@@ -8,11 +8,13 @@
    cPanel File Manager and Extract, overwriting the files there.
 
    The deploy differs from the files in this folder in two ways:
-     - index.html loads style.css, site.js and analytics.js with a
+     - every page loads style.css, site.js and analytics.js with a
        ?v= build stamp. The root .htaccess lets browsers keep CSS
        and JS for 7 days, so without the stamp a returning visitor
        gets the new page with last week's stylesheet and router.
-     - sitemap.xml gets today's date as its lastmod
+     - every sitemap.xml entry gets today's date as its lastmod
+   The pages are listed in $pages: a new page goes there and in
+   sitemap.xml.
    serve.mjs and the two build scripts stay out.
 
    Entries are written with forward slashes. Compress-Archive in
@@ -29,14 +31,18 @@ $zip   = Join-Path (Split-Path $src -Parent) ("aycit-deploy-" + $now.ToString('y
 $ver   = $now.ToString('yyyyMMddHHmm')
 $utf8  = New-Object System.Text.UTF8Encoding($false)
 
-# ---- index.html, with cache-busting stamps ----------------------
-$html = [IO.File]::ReadAllText((Join-Path $src 'index.html'), $utf8)
-foreach ($needle in 'href="style.css"', 'src="site.js"', 'src="analytics.js"') {
-  if (-not $html.Contains($needle)) { throw "index.html no longer contains $needle - update build-live.ps1" }
+# ---- the pages, with cache-busting stamps -----------------------
+$pages = 'index.html', 'services/index.html', 'industries/index.html', 'demos/index.html',
+         'meridian/index.html', 'equinox/index.html', 'contact/index.html'
+$html = [ordered]@{}
+foreach ($page in $pages) {
+  $text = [IO.File]::ReadAllText((Join-Path $src $page), $utf8)
+  foreach ($needle in 'href="/style.css"', 'src="/site.js"', 'src="/analytics.js"') {
+    if (-not $text.Contains($needle)) { throw "$page no longer contains $needle - update build-live.ps1" }
+    $text = $text.Replace($needle, $needle.TrimEnd('"') + "?v=$ver`"")
+  }
+  $html[$page] = $text
 }
-$html = $html.Replace('href="style.css"',  "href=`"style.css?v=$ver`"")
-$html = $html.Replace('src="site.js"',     "src=`"site.js?v=$ver`"")
-$html = $html.Replace('src="analytics.js"', "src=`"analytics.js?v=$ver`"")
 
 # ---- sitemap.xml, dated today -------------------------------------
 $sitemap = [IO.File]::ReadAllText((Join-Path $src 'sitemap.xml'), $utf8)
@@ -58,17 +64,16 @@ function Add-File($name, $path) {
 }
 
 try {
-  Add-Text 'index.html'  $html
+  foreach ($page in $pages) { Add-Text $page $html[$page] }
   Add-Text 'sitemap.xml' $sitemap
   foreach ($f in '.htaccess', 'robots.txt', 'app-ads.txt', 'style.css', 'site.js', 'analytics.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
   Get-ChildItem (Join-Path $src 'assets') -File | ForEach-Object { Add-File ('assets/' + $_.Name) $_.FullName }
   # aycit.org/links: the bio-link page. noindex, not in the sitemap, not linked from the site.
   foreach ($f in 'index.html', '.htaccess') { Add-File ('links/' + $f) (Join-Path $src "links\$f") }
-  # aycit.org/equinox: the Equinox app's privacy policy, terms, cookies, health data notice, support and
-  # account-deletion pages. Generated from equinox\legal\*.md by equinox\legal\build-legal.mjs.
-  # Apple and Google link to these, so they must stay live.
-  Add-File 'equinox/index.html' (Join-Path $src 'equinox\index.html')
-  Add-File 'equinox/mark.svg'   (Join-Path $src 'equinox\mark.svg')
+  # aycit.org/equinox/...: the Equinox app's privacy policy, terms, cookies, health data notice, support
+  # and account-deletion pages. Generated from equinox\legal\*.md by equinox\legal\build-legal.mjs.
+  # Apple and Google link to these, so they must stay live. equinox/index.html is a normal page (above).
+  Add-File 'equinox/mark.svg' (Join-Path $src 'equinox\mark.svg')
   foreach ($d in 'privacy', 'terms', 'cookies', 'health-data', 'support', 'delete-account') {
     Add-File ('equinox/' + $d + '/index.html') (Join-Path $src "equinox\$d\index.html")
   }

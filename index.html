@@ -3,25 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AYC IT Healthcare — Healthcare research &amp; technical development</title>
-<meta name="description" content="Healthcare research and technical development consulting. AYC IT Healthcare studies the problem with your team, then builds and measures the software and analytics that fix it.">
+<title>Healthcare IT &amp; Research Consulting | AYC IT Healthcare</title>
+<meta name="description" content="Healthcare research and technical development consulting, including software, dashboards and analytics for healthcare organizations.">
 <meta name="theme-color" content="#2D5D55">
 
 <link rel="canonical" href="https://aycit.org/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="AYC IT Healthcare">
 <meta property="og:url" content="https://aycit.org/">
-<meta property="og:title" content="AYC IT Healthcare">
-<meta property="og:description" content="Healthcare research and technical development consulting: workflow and evidence research, then the software, dashboards and models that act on it.">
+<meta property="og:title" content="Healthcare IT &amp; Research Consulting | AYC IT Healthcare">
+<meta property="og:description" content="Healthcare research and technical development consulting, including software, dashboards and analytics for healthcare organizations.">
+<meta property="og:image" content="https://aycit.org/assets/og-home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AYC IT Healthcare: Healthcare IT &amp; research consulting. Interconnected nodes representing research, software and analytics.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Healthcare IT &amp; Research Consulting | AYC IT Healthcare">
+<meta name="twitter:description" content="Healthcare research and technical development consulting, including software, dashboards and analytics for healthcare organizations.">
+<meta name="twitter:image" content="https://aycit.org/assets/og-home.png">
+<meta name="twitter:image:alt" content="AYC IT Healthcare: Healthcare IT &amp; research consulting. Interconnected nodes representing research, software and analytics.">
 
-<link rel="icon" href="assets/favicon.png" sizes="any">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="icon" href="/assets/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612181739">
+
+<link rel="stylesheet" href="/style.css?v=202612211009">
+
+<!-- Organization structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://aycit.org/#organization",
+  "name": "AYC IT Healthcare",
+  "url": "https://aycit.org/",
+  "description": "Healthcare research and technical development consulting, including software, dashboards and analytics for healthcare organizations."
+}
+</script>
+
 </head>
+
 <body>
 
 <a class="sr-only skip" href="#main">Skip to content</a>
@@ -122,25 +147,24 @@
 </svg>
 
 <header class="masthead">
-  <a class="mark" href="#home">
-    <span class="mark-chip"><img src="assets/ayc-mark.png" alt="" width="23" height="23"></span>
+  <a class="mark" href="/">
+    <span class="mark-chip"><img src="/assets/ayc-mark.png" alt="" width="23" height="23"></span>
     <span class="mark-text">AYC IT <span>Healthcare</span></span>
   </a>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="#home" data-nav="home">Overview</a>
-    <a href="#services" data-nav="services">Services</a>
-    <a href="#industries" data-nav="industries">Industries</a>
-    <a href="#demos" data-nav="demos">Demos</a>
-    <a href="#meridian" data-nav="meridian">Meridian</a>
-    <a href="#equinox" data-nav="equinox">Equinox</a>
-    <a href="#partner" data-nav="partner">Contact</a>
+    <a href="/" data-nav="home" class="on" aria-current="page">Overview</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/industries/" data-nav="industries">Industries</a>
+    <a href="/demos/" data-nav="demos">Demos</a>
+    <a href="/meridian/" data-nav="meridian">Meridian</a>
+    <a href="/equinox/" data-nav="equinox">Equinox</a>
+    <a href="/contact/" data-nav="partner">Contact</a>
   </nav>
 </header>
 
 <main id="main">
 
-<!-- ============ OVERVIEW ============ -->
 <section class="sheet on" id="sheet-home" data-sheet="home">
 <div class="col">
 
@@ -149,32 +173,32 @@
     <h1 class="h1">Healthcare research and technical development, under one roof.</h1>
     <p class="lede">AYC IT Healthcare is a consulting firm for healthcare organizations. Our researchers find out what is actually slowing care down, from the front desk to the follow-up. Our engineers and data scientists then design, build and measure the fix. One team takes it from the first question to working software.</p>
     <div class="cta-row">
-      <a href="#services" class="btn">See our services</a>
-      <a href="#partner" class="btn btn-ghost">Talk to us</a>
+      <a href="/services/" class="btn">See our services</a>
+      <a href="/contact/" class="btn btn-ghost">Talk to us</a>
     </div>
 
     <div class="stats pillars">
-      <a class="stat" href="#services" data-at="svc-research"><div class="stat-n">Healthcare research</div><div class="stat-l">Workflow studies, evidence<br>and needs assessments</div></a>
-      <a class="stat" href="#services" data-at="svc-dev"><div class="stat-n">Technical development</div><div class="stat-l">Websites, patient apps,<br>automation, integrations</div></a>
-      <a class="stat" href="#demos" data-at="demo-db"><div class="stat-n">Data &amp; analytics</div><div class="stat-l">Dashboards and forecasts<br>on your own numbers</div></a>
-      <a class="stat" href="#meridian"><div class="stat-n">Prototypes &amp; pilots</div><div class="stat-l">See it working<br>before you commit</div></a>
+      <a class="stat" href="/services/#svc-research"><div class="stat-n">Healthcare research</div><div class="stat-l">Workflow studies, evidence<br>and needs assessments</div></a>
+      <a class="stat" href="/services/#svc-dev"><div class="stat-n">Technical development</div><div class="stat-l">Websites, patient apps,<br>automation, integrations</div></a>
+      <a class="stat" href="/demos/#demo-db"><div class="stat-n">Data &amp; analytics</div><div class="stat-l">Dashboards and forecasts<br>on your own numbers</div></a>
+      <a class="stat" href="/meridian/"><div class="stat-n">Prototypes &amp; pilots</div><div class="stat-l">See it working<br>before you commit</div></a>
     </div>
   </div>
 
   <div class="block rv" data-sec="1">
     <div class="block-head"><span class="label">B &nbsp;/&nbsp; Contents</span><span class="rule-line"></span></div>
     <div class="index-table">
-      <a class="index-row" href="#services"><span class="index-no">AYC-002</span>
+      <a class="index-row" href="/services/"><span class="index-no">AYC-002</span>
         <span class="index-title">Services<small>Healthcare research, technical development, automation, analytics, integration</small></span><span class="index-go">→</span></a>
-      <a class="index-row" href="#industries"><span class="index-no">AYC-003</span>
+      <a class="index-row" href="/industries/"><span class="index-no">AYC-003</span>
         <span class="index-title">Industries<small>Hospitals, clinics, dental, behavioral health, therapy, pharmacy, labs, digital health</small></span><span class="index-go">→</span></a>
-      <a class="index-row" href="#demos"><span class="index-no">AYC-004</span>
+      <a class="index-row" href="/demos/"><span class="index-no">AYC-004</span>
         <span class="index-title">Live demos<small>Automation, dashboards and intelligence, running — try them</small></span><span class="index-go">→</span></a>
-      <a class="index-row" href="#meridian"><span class="index-no">AYC-005</span>
+      <a class="index-row" href="/meridian/"><span class="index-no">AYC-005</span>
         <span class="index-title">Meridian<small>Our patient app, set up for every field — try it</small></span><span class="index-go">→</span></a>
-      <a class="index-row" href="#equinox"><span class="index-no">AYC-006</span>
+      <a class="index-row" href="/equinox/"><span class="index-no">AYC-006</span>
         <span class="index-title">Equinox<small>Our medication adherence tracker: doses, missed-dose reasons, barriers — try it</small></span><span class="index-go">→</span></a>
-      <a class="index-row" href="#partner"><span class="index-no">AYC-007</span>
+      <a class="index-row" href="/contact/"><span class="index-no">AYC-007</span>
         <span class="index-title">Contact<small>For healthcare organizations, research teams and patients</small></span><span class="index-go">→</span></a>
     </div>
   </div>
@@ -189,12 +213,12 @@
         <p class="body-copy">One contract covers all three. Nobody has to referee a research firm and two vendors who each blame the others.</p>
       </div>
       <div class="notes">
-        <div class="note"><h4>Evidence before code</h4>
+        <div class="note"><h3>Evidence before code</h3>
           <p>Every build starts from what we found: interviews, observation, your own data and the published evidence. The findings are yours in writing, whether or not you build with us.</p></div>
           <!-- TODO: confirm with founders — which EHR/PM systems we can name as integrations -->
-        <div class="note"><h4>Start with one question</h4>
+        <div class="note"><h3>Start with one question</h3>
           <p>Most organizations start with the problem that costs the most staff time or patient trust — no-shows, intake, follow-ups, a report nobody can pull — and take on the next once the first is answered.</p></div>
-        <div class="note"><h4>Your name on it</h4>
+        <div class="note"><h3>Your name on it</h3>
           <p>Patient-facing sites and apps carry your brand, not ours. Your patients stay your patients, and your data stays yours.</p></div>
       </div>
     </div>
@@ -202,838 +226,8 @@
 
   <div class="block rv" data-sec="3">
     <div class="cta-band">
-      <h3>Start with a question. We'll bring the evidence, then the working software.</h3>
-      <a href="#partner" class="btn">Talk to us</a>
-    </div>
-  </div>
-
-</div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section class="sheet" id="sheet-services" data-sheet="services">
-<div class="col">
-
-  <div class="block" data-sec="0" style="padding-top:56px">
-    <p class="label" style="margin-bottom:18px">AYC-002 &nbsp;·&nbsp; Services</p>
-    <h1 class="h1 h1-sheet">From the first question to working software.</h1>
-    <p class="lede">Engage us for research, for development, or for both. Research tells you what to change and why, development builds it, and analytics shows whether it worked. Each stands on its own, and each makes the next one more useful.</p>
-  </div>
-
-  <div class="block rv" data-sec="1">
-    <div class="block-head"><span class="label">B &nbsp;/&nbsp; What we provide</span><span class="rule-line"></span></div>
-    <div class="svc-grid">
-
-      <div class="svc" id="svc-research">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-research"/></svg></div>
-        <h3 class="h3">Healthcare Research</h3>
-        <p>Find out what is really going on before anyone writes code or signs a vendor contract. You get the findings in writing, with recommendations you can act on.</p>
-        <ul>
-          <li>Workflow and time-motion studies</li>
-          <li>Staff and patient interviews and surveys</li>
-          <li>Evidence and literature reviews</li>
-          <li>Needs, market and vendor assessments</li>
-          <li>Regulatory and privacy landscape (HIPAA, state law)</li>
-          <li>Pilot and outcome evaluation design</li>
-        </ul>
-        <a class="svc-go" href="#partner">Ask about a research engagement →</a>
-      </div>
-
-      <div class="svc" id="svc-dev">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-code"/></svg></div>
-        <h3 class="h3">Technical Development</h3>
-        <p>Custom software built on what the research found, from a patient-facing website to an internal tool your staff will actually use.</p>
-        <ul>
-          <li>Websites, online booking and digital intake</li>
-          <li>Patient apps for iPhone and Android</li>
-          <li>Internal tools and staff dashboards</li>
-          <li>Prototypes and MVPs for new ideas</li>
-          <li>Accessible, mobile-first design</li>
-          <li>Hosting and maintenance handled</li>
-        </ul>
-        <a class="svc-go" href="#meridian">See Meridian, our patient app →</a>
-      </div>
-
-      <div class="svc">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-flow"/></svg></div>
-        <h3 class="h3">Workflow Automation</h3>
-        <p>The repetitive work between a booking and a paid claim, done without someone sitting on the phone.</p>
-        <ul>
-          <li>Appointment reminders and confirmations</li>
-          <li>Digital intake and consent forms</li>
-          <li>Insurance eligibility checks before the visit</li>
-          <li>Recall, referral and follow-up scheduling</li>
-          <li>Prior-authorization and results notifications</li>
-          <li>Waitlist backfill when a slot opens</li>
-        </ul>
-        <a class="svc-go" href="#demos" data-at="demo-wf">Try the automation demo →</a>
-      </div>
-
-      <div class="svc">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-chart"/></svg></div>
-        <h3 class="h3">Analytics Dashboards</h3>
-        <p>One live screen for the numbers you currently pull from five reports, built around the decisions you actually make.</p>
-        <ul>
-          <li>Volume, capacity and utilization</li>
-          <li>No-shows, cancellations and wait times</li>
-          <li>Revenue cycle: claims, denials, days in A/R</li>
-          <li>Breakdowns by provider and department</li>
-          <li>Scheduled summaries to your inbox</li>
-          <li>Separate views for owners, managers and staff</li>
-        </ul>
-        <a class="svc-go" href="#demos" data-at="demo-db">Try the dashboard demo →</a>
-      </div>
-
-      <div class="svc">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-spark"/></svg></div>
-        <h3 class="h3">Analytics Intelligence</h3>
-        <p>Models trained on your own history that say what is likely to happen next, and what to do about it.</p>
-        <ul>
-          <li>No-show and late-cancellation risk scores</li>
-          <li>Demand and staffing forecasts</li>
-          <li>Readmission and drop-off risk flags</li>
-          <li>Anomaly alerts on claims and volume</li>
-          <li>Plain-language reasons behind every score</li>
-          <li>Clinical context from our Healthcare Research team</li>
-        </ul>
-        <a class="svc-go" href="#demos" data-at="demo-ai">Try the intelligence demo →</a>
-      </div>
-
-      <div class="svc">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-sync"/></svg></div>
-        <h3 class="h3">Systems Integration</h3>
-        <p>Connects to the systems you already run, so the automations and dashboards work on real data instead of re-typed data.</p>
-        <ul>
-          <li>Works alongside your EHR, practice-management or lab system</li>
-          <li>Data pulled on a schedule you control</li>
-          <li>Two-way updates where your system allows it</li>
-          <li>A log of every automated action</li>
-          <li>Exports to Excel, Google Sheets and BI tools</li>
-          <li>No migration, no new terminal</li>
-        </ul>
-        <!-- TODO: confirm with founders — integration specifics before naming any EHR vendor -->
-      </div>
-
-    </div>
-
-    <div class="callout">
-      <p><strong>Pricing is set per organization.</strong> Size, patient volume and how much of the work you want all change the number, so we quote rather than publish. Research engagements can be scoped on their own, and pilot terms are available for early partners in each field.
-      <!-- TODO: confirm with founders — pilot terms wording, and whether to name a starting price here --></p>
-    </div>
-  </div>
-
-  <div class="block rv" data-sec="2">
-    <div class="block-head"><span class="label">C &nbsp;/&nbsp; How an engagement runs</span><span class="rule-line"></span></div>
-    <div class="steps">
-      <div class="note"><span class="label">01</span><h4>Discover</h4>
-        <p>A scoping call and a short written brief: the question, who it affects, and what a good answer looks like.</p></div>
-      <div class="note"><span class="label">02</span><h4>Research</h4>
-        <p>We study the workflow, the data you already have and the published evidence, and talk to the people doing the work.</p></div>
-      <div class="note"><span class="label">03</span><h4>Prototype</h4>
-        <p>A working prototype on synthetic data, so staff can react to something real before anything is built.</p></div>
-      <div class="note"><span class="label">04</span><h4>Build &amp; integrate</h4>
-        <p>Software Engineering builds it alongside the systems you run. No forced migration, no new terminal at the front desk.</p></div>
-      <div class="note"><span class="label">05</span><h4>Measure</h4>
-        <p>Data Science tracks the numbers against the baseline from step 02, so you know whether it worked.</p></div>
-    </div>
-    <p class="body-copy steps-note">You can stop after any step. What we found, and anything we built, is yours.</p>
-  </div>
-
-  <div class="block rv" data-sec="3">
-    <div class="cta-band">
-      <h3>Not sure whether you need research, software or both? That's the normal starting point.</h3>
-      <a href="#partner" class="btn">Ask us</a>
-    </div>
-  </div>
-
-</div>
-</section>
-
-<!-- ============ INDUSTRIES ============ -->
-<section class="sheet" id="sheet-industries" data-sheet="industries">
-<div class="col">
-
-  <div class="block" data-sec="0" style="padding-top:56px">
-    <p class="label" style="margin-bottom:18px">AYC-003 &nbsp;·&nbsp; Industries</p>
-    <h1 class="h1 h1-sheet">Every part of healthcare.</h1>
-    <p class="lede">The research questions and the software change from field to field. The problems mostly don't: empty slots, phone tag, paperwork, patients who drift away, and numbers nobody has time to pull.</p>
-  </div>
-
-  <div class="block rv" data-sec="1">
-    <div class="block-head"><span class="label">B &nbsp;/&nbsp; Who we serve</span><span class="rule-line"></span></div>
-    <div class="svc-grid ind-grid">
-
-      <div class="svc ind">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-hospital"/></svg></div>
-        <h3 class="h3">Hospitals &amp; Health Systems</h3>
-        <p>Discharges that never get a follow-up, crowded emergency departments, and readmissions that cost twice.</p>
-        <ul>
-          <li>Discharge and readmission studies</li>
-          <li>Discharge follow-up automation</li>
-          <li>Bed, ED and length-of-stay dashboards</li>
-          <li>Readmission-risk flags for care teams</li>
-        </ul>
-        <a class="svc-go" href="#demos" data-preset="hospital">Try the hospital demo →</a>
-      </div>
-
-      <div class="svc ind">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-steth"/></svg></div>
-        <h3 class="h3">Clinics &amp; Medical Groups</h3>
-        <p>No-shows, phone queues and intake clipboards eat the front desk's day before the first patient is seen.</p>
-        <ul>
-          <li>Patient-flow and no-show research</li>
-          <li>Reminders, intake and eligibility checks</li>
-          <li>No-show, wait-time and A/R dashboards</li>
-          <li>No-show risk scores with waitlist backfill</li>
-        </ul>
-        <a class="svc-go" href="#demos" data-preset="clinic">Try the clinic demo →</a>
-      </div>
-
-      <div class="svc ind">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-tooth"/></svg></div>
-        <h3 class="h3">Dental Practices</h3>
-        <p>Hygiene recall slips, accepted treatment never gets scheduled, and chairs sit empty on a Tuesday.</p>
-        <ul>
-          <li>Recall and treatment-acceptance research</li>
-          <li>Recall and treatment follow-up automation</li>
-          <li>Chair utilization and production dashboards</li>
-          <li>Hygiene demand forecasts</li>
-        </ul>
-        <a class="svc-go" href="#demos" data-preset="dental">Try the dental demo →</a>
-      </div>
-
-      <div class="svc ind">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></div>
-        <h3 class="h3">Therapy &amp; Behavioral Health</h3>
-        <p>Late cancellations, long intake paperwork, and clients who quietly stop coming.</p>
-        <ul>
-          <li>Engagement and drop-off research</li>
-          <li>Session reminders and pre-session check-ins</li>
-          <li>Attendance and caseload dashboards</li>
-          <li>Drop-off risk flags for outreach</li>
-        </ul>
-        <a class="svc-go" href="#demos" data-preset="therapy">Try the therapy demo →</a>
-      </div>
-
-      <div class="svc ind" id="ind-pharmacy">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-pill"/></svg></div>
-        <h3 class="h3">Pharmacies</h3>
-        <p>Independent pharmacies compete with chains and mail order on convenience. We help them keep patients with research into what those patients need, and an app under the pharmacy's own name.</p>
-        <ul>
-          <li>Patient and prescriber needs research</li>
-          <li>The Meridian app: refills, reminders, delivery</li>
-          <li>Equinox adherence tracking: doses, missed-dose reasons, barriers</li>
-          <li>Refill, adherence and prior-auth workflows</li>
-          <li>Dashboards on fills, adherence and turnaround</li>
-        </ul>
-        <a class="svc-go" href="#meridian">See Meridian →</a>
-        <a class="svc-go" href="#equinox">See Equinox →</a>
-      </div>
-
-      <div class="svc ind">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-plus"/></svg></div>
-        <h3 class="h3">Specialty &amp; Allied Care</h3>
-        <p>Physical therapy, chiropractic, optometry, urgent care, home health, labs and imaging. Different specialties, same building blocks.</p>
-        <ul>
-          <li>Referral and access research</li>
-          <li>Booking, intake and reminder flows</li>
-          <li>Visit, referral and revenue dashboards</li>
-          <li>Forecasts sized to your volume</li>
-        </ul>
-        <a class="svc-go" href="#meridian">See Meridian for your field →</a>
-      </div>
-
-      <div class="svc ind">
-        <div class="svc-ico"><svg aria-hidden="true"><use href="#i-research"/></svg></div>
-        <h3 class="h3">Digital Health &amp; Research Teams</h3>
-        <p>Startups, nonprofits and academic groups that need healthcare research done properly, and a team that can also build what comes out of it.</p>
-        <ul>
-          <li>Literature reviews and market assessments</li>
-          <li>User research with patients and clinicians</li>
-          <li>Prototypes and MVPs on synthetic data</li>
-          <li>Study dashboards and data pipelines</li>
-        </ul>
-        <a class="svc-go" href="#partner">Tell us what you're working on →</a>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="block rv" data-sec="2">
-    <div class="cta-band">
-      <h3>Don't see your field? We start from the closest one, and the research fills the gap.</h3>
-      <a href="#partner" class="btn">Talk to us</a>
-    </div>
-  </div>
-
-</div>
-</section>
-
-<!-- ============ LIVE DEMOS — AUTOMATION, DASHBOARD, INTELLIGENCE ============ -->
-<section class="sheet" id="sheet-demos" data-sheet="demos">
-<div class="col">
-
-  <div class="block" data-sec="0" style="padding-top:56px">
-    <p class="label" style="margin-bottom:18px">AYC-004 &nbsp;·&nbsp; Live demos</p>
-    <h1 class="h1 h1-sheet">Automation, dashboards and intelligence. All three are running.</h1>
-    <p class="lede">Pick a type of practice and every demo on this page re-seeds with figures shaped like it. Switch an automation step off and the hours saved fall. Act on a flagged appointment and the expected empty slots drop. Every number here is synthetic sample data — no real patients, no real organizations.</p>
-  </div>
-
-  <!-- One filter row scopes all three demos below it. -->
-  <div class="demo-filter" id="specBar">
-    <span class="label">Practice</span>
-    <div class="seg seg-spec" role="radiogroup" aria-label="Type of practice">
-      <button type="button" class="on" data-spec="clinic" role="radio" aria-checked="true">Clinic</button>
-      <button type="button" data-spec="hospital" role="radio" aria-checked="false">Hospital</button>
-      <button type="button" data-spec="dental" role="radio" aria-checked="false">Dental</button>
-      <button type="button" data-spec="therapy" role="radio" aria-checked="false">Therapy</button>
-    </div>
-    <span class="demo-filter-note" id="specNote">—</span>
-  </div>
-
-  <!-- ---- DEMO A: workflow automation ---- -->
-  <div class="block rv" data-sec="1" id="demo-wf">
-    <div class="block-head"><span class="label">A &nbsp;/&nbsp; Workflow automation</span><span class="rule-line"></span></div>
-
-    <div class="demo">
-      <div class="demo-bar">
-        <span class="dot"></span>
-        <span class="label">AYC IT &nbsp;·&nbsp; Workflow</span>
-        <span class="synth">Synthetic data</span>
-        <span class="demo-hint">Switch a step off, then run a sample patient</span>
-      </div>
-      <div class="demo-body">
-        <div class="demo-head">
-          <div class="date" id="wfTrigger">—</div>
-          <h3 id="wfTitle">—</h3>
-        </div>
-
-        <div class="wf-grid">
-          <ol class="wf-steps" id="wfSteps" aria-label="Automation steps"></ol>
-
-          <div class="side">
-            <div class="tiles tiles-2">
-              <div class="tile accent">
-                <div class="tile-l">Staff hours saved / week</div>
-                <div class="tile-n" id="wfHours">—</div>
-                <div class="tile-s" id="wfHoursS">—</div>
-              </div>
-              <div class="tile">
-                <div class="tile-l">Steps automated</div>
-                <div class="tile-n" id="wfCount">—</div>
-                <div class="tile-s" id="wfCountS">—</div>
-              </div>
-            </div>
-            <p class="wf-assume" id="wfAssume"></p>
-            <button class="btn" id="wfRun" type="button">Run with a sample patient</button>
-            <ol class="wf-log" id="wfLog" aria-live="polite" aria-label="Run log"></ol>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ---- DEMO B: analytics dashboard ---- -->
-  <div class="block rv" data-sec="2" id="demo-db">
-    <div class="block-head"><span class="label">B &nbsp;/&nbsp; Analytics dashboard</span><span class="rule-line"></span></div>
-
-    <div class="demo">
-      <div class="demo-bar">
-        <span class="dot"></span>
-        <span class="label">AYC IT &nbsp;·&nbsp; Dashboard</span>
-        <span class="synth">Synthetic data</span>
-        <span class="demo-hint">Hover or tab through a chart for exact figures</span>
-      </div>
-      <div class="demo-body">
-        <div class="demo-head dash-head">
-          <div>
-            <div class="date" id="dbOrg">—</div>
-            <h3>Operations overview</h3>
-          </div>
-          <div class="seg seg-sm" role="radiogroup" aria-label="Date range">
-            <button type="button" class="on" data-range="28" role="radio" aria-checked="true">Last 4 weeks</button>
-            <button type="button" data-range="91" role="radio" aria-checked="false">Last 13 weeks</button>
-          </div>
-        </div>
-
-        <div class="tiles kpis" id="dbKpis"></div>
-
-        <div class="dash-grid">
-          <figure class="viz">
-            <figcaption><span class="viz-t" id="dbVolT">—</span><span class="viz-s" id="dbVolS">—</span></figcaption>
-            <div class="viz-plot" id="dbVol"></div>
-          </figure>
-          <figure class="viz">
-            <figcaption><span class="viz-t" id="dbRateT">—</span><span class="viz-s" id="dbRateS">—</span></figcaption>
-            <div class="viz-plot" id="dbRate"></div>
-          </figure>
-        </div>
-
-        <div class="panel brk">
-          <h4 id="dbBrkT">—</h4>
-          <div class="brk-wrap"><table class="brk-table" id="dbBrk"></table></div>
-        </div>
-
-        <details class="viz-table">
-          <summary>View the chart data as a table</summary>
-          <div class="brk-wrap" id="dbTable"></div>
-        </details>
-      </div>
-    </div>
-  </div>
-
-  <!-- ---- DEMO C: analytics intelligence ---- -->
-  <div class="block rv" data-sec="3" id="demo-ai">
-    <div class="block-head"><span class="label">C &nbsp;/&nbsp; Analytics intelligence</span><span class="rule-line"></span></div>
-
-    <div class="demo">
-      <div class="demo-bar">
-        <span class="dot"></span>
-        <span class="label">AYC IT &nbsp;·&nbsp; Intelligence</span>
-        <span class="synth">Synthetic data</span>
-        <span class="demo-hint" id="aiHint">Act on a flagged appointment</span>
-      </div>
-      <div class="demo-body">
-        <div class="demo-head">
-          <div class="date" id="aiDate">—</div>
-          <h3>What is likely to happen next</h3>
-        </div>
-
-        <div class="tiles">
-          <div class="tile warm">
-            <div class="tile-l">Expected empty slots</div>
-            <div class="tile-n" id="aiExp">—</div>
-            <div class="tile-s" id="aiExpS">tomorrow</div>
-          </div>
-          <div class="tile">
-            <div class="tile-l">High-risk appointments</div>
-            <div class="tile-n" id="aiHigh">—</div>
-            <div class="tile-s">risk of 40% or more</div>
-          </div>
-          <div class="tile">
-            <div class="tile-l">Backups on standby</div>
-            <div class="tile-n" id="aiWait">0</div>
-            <div class="tile-s">from the waitlist</div>
-          </div>
-        </div>
-
-        <div class="ai-grid">
-          <div>
-            <h4 class="sub-h">Tomorrow's schedule, scored</h4>
-            <div id="aiList"></div>
-            <p class="wf-assume">The score is a model's estimate of how likely each appointment is to go unfilled. It is trained on a practice's own appointment history: lead time, past attendance, whether the reminder was confirmed, distance and day of week. In this demo the scores are fixed sample values.</p>
-          </div>
-          <div class="side">
-            <h4>Flagged this week</h4>
-            <div class="notes" id="aiAlerts"></div>
-          </div>
-        </div>
-
-        <figure class="viz viz-wide">
-          <figcaption><span class="viz-t" id="fcT">—</span><span class="viz-s" id="fcS">—</span></figcaption>
-          <div class="viz-legend" aria-hidden="true">
-            <span><i class="key-line"></i>Actual</span>
-            <span><i class="key-line key-fc"></i>Forecast</span>
-            <span><i class="key-band"></i>80% range</span>
-          </div>
-          <div class="viz-plot" id="aiFc"></div>
-        </figure>
-
-        <details class="viz-table">
-          <summary>View the forecast as a table</summary>
-          <div class="brk-wrap" id="aiTable"></div>
-        </details>
-      </div>
-    </div>
-  </div>
-
-  <div class="block rv" data-sec="4">
-    <div class="cta-band">
-      <h3>Want to see these on your own numbers?</h3>
-      <a href="#partner" class="btn">Ask for a walkthrough</a>
-    </div>
-  </div>
-
-</div>
-</section>
-
-<!-- ============ MERIDIAN ============ -->
-<section class="sheet" id="sheet-meridian" data-sheet="meridian">
-<div class="col">
-
-  <div class="block" data-sec="0" style="padding-top:56px">
-    <p class="label" style="margin-bottom:18px">AYC-005 &nbsp;·&nbsp; Meridian</p>
-    <h1 class="h1 h1-sheet">Meridian: one patient app for every field.</h1>
-    <p class="lede">Meridian is the patient app we build on. Each organization gets its own storefront under its own name, and its field decides what patients see: a hospital's discharge plan, a physical therapist's home exercises, a lab's results and prep instructions, a pharmacy's refills. Everything below works on sample data, not real patients.</p>
-    <p class="xref">Medications in Meridian run on <a href="#equinox">Equinox, our adherence tracker →</a></p>
-  </div>
-
-  <!-- ---- DEMO A: one app, every field ----
-       The fields, tabs and cards come from MERIDIAN_FIELDS in site.js, which mirrors
-       meridian-app/src/data/facilities.ts. -->
-  <div class="block rv" data-sec="1" id="demo-fields">
-    <div class="block-head"><span class="label">A &nbsp;/&nbsp; One app, every field</span><span class="rule-line"></span></div>
-
-    <div class="demo">
-      <div class="demo-bar">
-        <span class="dot"></span>
-        <span class="label">Meridian &nbsp;·&nbsp; Storefronts</span>
-        <span class="demo-hint">Pick a field: the tabs and the home screen change with it</span>
-      </div>
-      <div class="demo-body">
-        <div class="seg seg-spec mf-seg" role="radiogroup" aria-label="Field" id="mfBar"></div>
-        <div class="mf-grid" id="mfGrid">
-          <div class="mf-phone" aria-live="polite">
-            <div class="mf-top">
-              <span class="mf-chip"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
-              <div><div class="mf-name" id="mfName">Demo Family Clinic</div><div class="mf-type" id="mfType">Clinic · Sample City, CA</div></div>
-            </div>
-            <p class="mf-blurb" id="mfBlurb">Appointments, medications and refills from your clinic.</p>
-            <div id="mfCards"></div>
-            <div class="mf-tabs" id="mfTabs"></div>
-          </div>
-          <div class="mf-side">
-            <h4>What patients get</h4>
-            <div id="mfModules"></div>
-            <p class="mf-note">Same app, same codebase. A new field is a new set-up, not a new build, and every storefront carries the organization's own name and colors.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="block rv" data-sec="2">
-    <div class="cta-band">
-      <h3>Want Meridian under your name, set up for your field?</h3>
-      <a href="#partner" class="btn">Talk to us</a>
-    </div>
-  </div>
-
-</div>
-</section>
-
-<!-- ============ EQUINOX ============
-     The medication adherence tracker. It is the Medications tab in
-     Meridian; the dose rows, miss reasons and barriers come from
-     EQ_DOSES, MISS_REASONS and BARRIERS in site.js, which mirror
-     meridian-app/src/data/seed.ts. -->
-<section class="sheet" id="sheet-equinox" data-sheet="equinox">
-<div class="col">
-
-  <div class="block" data-sec="0" style="padding-top:56px">
-    <p class="label" style="margin-bottom:18px">AYC-006 &nbsp;·&nbsp; Equinox</p>
-    <h1 class="h1 h1-sheet">Equinox: medication adherence, tracked.</h1>
-    <p class="lede">Equinox is our medication adherence tracker. Patients mark each dose as they take it, say why a dose was missed, and tell their care team what makes their medicines hard to take. The care team sees the same record, with a suggested next step for each report. Equinox is coming to the App Store as its own app for iPhone and Android, and it also runs as the Medications tab in Meridian, for pharmacies, clinics, urgent care, dental and home health. Everything below works on sample data, not real patients.</p>
-    <p class="label" style="margin-top:14px"><a href="/equinox/" style="text-decoration:underline;text-underline-offset:2px">Equinox app: privacy, terms &amp; support</a></p>
-  </div>
-
-  <!-- ---- A: today's doses ---- -->
-  <div class="block rv" data-sec="1" id="demo-meds">
-    <div class="block-head"><span class="label">A &nbsp;/&nbsp; Today's doses</span><span class="rule-line"></span></div>
-
-    <div class="demo">
-      <div class="demo-bar">
-        <span class="dot"></span>
-        <span class="label">Equinox &nbsp;·&nbsp; Today</span>
-        <span class="demo-hint">✓ marks a dose taken, ✕ reports a missed one</span>
-      </div>
-      <div class="demo-body">
-        <div class="demo-head">
-          <div class="date" id="mDate">—</div>
-          <h3>Good morning, Alex.</h3>
-        </div>
-
-        <div class="tiles">
-          <div class="tile accent">
-            <div class="tile-l">Today's adherence</div>
-            <div class="tile-n" id="mPct">33%</div>
-            <div class="tile-s" id="mTaken">2 of 6 taken</div>
-          </div>
-          <div class="tile">
-            <div class="tile-l">Missed today</div>
-            <div class="tile-n" id="mMissed">0</div>
-            <div class="tile-s" id="mMissedS">none reported</div>
-          </div>
-          <div class="tile warm">
-            <div class="tile-l">Low stock alerts</div>
-            <div class="tile-n" id="mLow">1</div>
-            <div class="tile-s">refill soon</div>
-          </div>
-        </div>
-
-        <div class="sched-grid">
-          <div class="sched">
-            <h4>Today's Schedule</h4>
-            <div id="mSched"></div>
-
-            <!-- Opens under the dose being reported. Inline rather than a dialog,
-                 so the row stays in view while the patient answers. -->
-            <div class="miss-panel" id="mMiss" role="group" aria-labelledby="mMissTitle" hidden>
-              <h5 class="miss-title" id="mMissTitle" tabindex="-1">Report a missed dose</h5>
-              <p class="miss-sub" id="mMissMed">—</p>
-              <fieldset class="checks">
-                <legend>What happened?</legend>
-                <div id="mReasons"></div>
-              </fieldset>
-              <p class="err" id="mReasonErr" role="alert">Choose what happened.</p>
-              <div class="field">
-                <label for="mNote">Add a note (optional)</label>
-                <textarea id="mNote" rows="2"></textarea>
-              </div>
-              <div class="share-row">
-                <div><b id="mShareLabel">Share with my care team</b><span>They can follow up if you need help.</span></div>
-                <button type="button" class="switch" role="switch" aria-checked="true" aria-labelledby="mShareLabel" id="mShare"></button>
-              </div>
-              <p class="miss-safety">Not sure what to do about the missed dose? Ask before taking extra.</p>
-              <div class="miss-actions">
-                <button type="button" class="btn btn-sm" id="mSave">Save report</button>
-                <button type="button" class="btn btn-sm btn-ghost" id="mCancel">Cancel</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="side">
-            <h4>Needs attention</h4>
-            <div class="panel warn">
-              <div class="panel-head"><svg style="width:17px;height:17px" aria-hidden="true"><use href="#i-warn"/></svg> Refill Needed</div>
-              <div class="refill-row">
-                <div><div class="nm">Atorvastatin</div><div class="sub">6 pills left</div></div>
-                <button type="button" class="btn btn-amber btn-sm" id="mRefill">Request refill</button>
-              </div>
-            </div>
-            <div class="panel">
-              <h4 style="font-size:17px;margin-bottom:6px">Upcoming Refills</h4>
-              <div class="upcoming">
-                <!-- data-due = days of supply left (Metformin is taken twice a day); site.js dates them from today -->
-                <div class="up-row"><div><div class="nm">Atorvastatin</div><div class="sub">Due <span data-due="6">Oct 26, 2026</span></div></div><span class="pill bad">6 left</span></div>
-                <div class="up-row"><div><div class="nm">Omeprazole</div><div class="sub">Due <span data-due="14">Nov 3, 2026</span></div></div><span class="pill warn">14 left</span></div>
-                <div class="up-row"><div><div class="nm">Lisinopril</div><div class="sub">Due <span data-due="18">Nov 7, 2026</span></div></div><span class="pill warn">18 left</span></div>
-                <div class="up-row"><div><div class="nm">Metformin</div><div class="sub">Due <span data-due="21">Nov 10, 2026</span></div></div><span class="pill">42 left</span></div>
-                <div class="up-row"><div><div class="nm">Levothyroxine</div><div class="sub">Due <span data-due="27">Nov 16, 2026</span></div></div><span class="pill">27 left</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <p class="sr-only" id="eqStatus" role="status" aria-live="polite"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ---- B: barriers check-in ---- -->
-  <div class="block rv" data-sec="2" id="eq-checkin">
-    <div class="block-head"><span class="label">B &nbsp;/&nbsp; Check-in</span><span class="rule-line"></span></div>
-
-    <div class="demo">
-      <div class="demo-bar">
-        <span class="dot"></span>
-        <span class="label">Equinox &nbsp;·&nbsp; Check-in</span>
-        <span class="demo-hint">Pick anything that gets in the way, then send it</span>
-      </div>
-      <div class="demo-body">
-        <div class="two">
-          <div>
-            <div id="ckForm">
-              <h3 class="h3" style="margin-bottom:6px">Is anything getting in the way?</h3>
-              <p class="body-copy" style="margin-bottom:16px">Pick anything that makes it hard to take your medications.</p>
-              <fieldset class="checks">
-                <legend class="sr-only">What gets in the way</legend>
-                <div id="ckBarriers"></div>
-              </fieldset>
-              <div class="field">
-                <label for="ckNote">Anything else? (optional)</label>
-                <textarea id="ckNote" rows="2"></textarea>
-              </div>
-              <button type="button" class="btn" id="ckSend" disabled>Send to my care team</button>
-            </div>
-            <div id="ckDone" hidden>
-              <p class="sent ok on" id="ckDoneMsg" tabindex="-1">Shared with your care team. Someone will review your answers and follow up.</p>
-              <p class="eq-note">Demo: nothing was sent. The report appears in the care team view below.</p>
-              <button type="button" class="btn btn-ghost btn-sm" id="ckAgain" style="margin-top:14px">Check in again</button>
-            </div>
-          </div>
-          <div class="notes">
-            <div class="note"><h4>Every answer has a next step</h4>
-              <p>Each barrier reaches the care team with a suggested step: reminders for forgotten doses, a cost review, a call about side effects, delivery when getting there is hard.</p></div>
-            <div class="note"><h4>Short on purpose</h4>
-              <p>Eight choices and an optional note. A check-in patients will actually finish tells the team more than a long survey nobody returns.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ---- C: the care team's view ---- -->
-  <div class="block rv" data-sec="3" id="eq-team">
-    <div class="block-head"><span class="label">C &nbsp;/&nbsp; What the care team sees</span><span class="rule-line"></span></div>
-
-    <div class="demo">
-      <div class="demo-bar">
-        <span class="dot"></span>
-        <span class="label">Equinox &nbsp;·&nbsp; Care team view</span>
-        <span class="demo-hint">Fills in as Alex reports doses and barriers above</span>
-      </div>
-      <div class="demo-body">
-        <div class="tiles">
-          <div class="tile accent">
-            <div class="tile-l">Open follow-ups</div>
-            <div class="tile-n" id="tOpen">2</div>
-            <div class="tile-s">reports not yet contacted</div>
-          </div>
-          <div class="tile">
-            <div class="tile-l">Alex today</div>
-            <div class="tile-n" id="tAlex">33%</div>
-            <div class="tile-s">of doses taken</div>
-          </div>
-          <div class="tile warm">
-            <div class="tile-l">New from Alex</div>
-            <div class="tile-n" id="tNew">0</div>
-            <div class="tile-s">missed doses, barriers and refills</div>
-          </div>
-        </div>
-
-        <h4 class="eq-h4">Needs follow-up</h4>
-        <div class="eq-list" id="tList"></div>
-        <p class="eq-note">Sample patients, fictional. A missed dose reaches this list only when the patient leaves "Share with my care team" on.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="block rv" data-sec="4">
-    <div class="cta-band">
-      <h3>Want Equinox in your patients' hands?</h3>
-      <a href="#partner" class="btn">Talk to us</a>
-    </div>
-  </div>
-
-</div>
-</section>
-
-<!-- ============ PARTNER ============ -->
-<section class="sheet" id="sheet-partner" data-sheet="partner">
-<div class="col">
-
-  <div class="block" data-sec="0" style="padding-top:56px">
-    <p class="label" style="margin-bottom:18px">AYC-007 &nbsp;·&nbsp; Contact</p>
-    <h1 class="h1 h1-sheet">Tell us what you're trying to solve.</h1>
-    <p class="lede">Healthcare organizations and research teams get a reply within one business day and a call to scope the question. Patients get told whether their provider already works with us.</p>
-  </div>
-
-  <div class="block rv" data-sec="1">
-    <div class="two">
-
-      <div class="form-card">
-        <div class="form-head">
-          <strong>New enquiry</strong>
-          <span class="label" id="refNo">Ref ————</span>
-        </div>
-        <div class="form-body">
-          <div class="seg" role="tablist" aria-label="Who are you?">
-            <button type="button" class="on" data-aud="provider" role="tab" aria-selected="true">I'm an organization</button>
-            <button type="button" data-aud="patient" role="tab" aria-selected="false">I'm a patient</button>
-          </div>
-
-          <form id="partnerForm" novalidate>
-            <!-- Honeypot. Positioned off-screen, so only bots fill it. -->
-            <div class="hp" aria-hidden="true">
-              <label for="f-website">Website</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <!-- organization-only (audience "provider"): any healthcare organization or research team -->
-            <div class="field" data-only="provider">
-              <label for="f-org">Organization name</label>
-              <input id="f-org" name="organization" type="text" autocomplete="organization">
-              <p class="err" data-err-for="f-org">Please tell us the organization's name.</p>
-            </div>
-
-            <div class="field" data-only="provider">
-              <label for="f-type">Type of organization</label>
-              <select id="f-type" name="orgtype">
-                <option>Hospital or health system</option>
-                <option>Clinic or medical group</option>
-                <option>Dental practice</option>
-                <option>Therapy or behavioral health</option>
-                <option>Physical therapy or rehab</option>
-                <option>Pharmacy</option>
-                <option>Lab or imaging</option>
-                <option>Specialty or allied care</option>
-                <option>Digital health company</option>
-                <option>Research, academic or nonprofit</option>
-                <option>Other</option>
-              </select>
-            </div>
-
-            <div class="row-2">
-              <div class="field">
-                <label for="f-name">Your name</label>
-                <input id="f-name" name="name" type="text" autocomplete="name">
-                <p class="err" data-err-for="f-name">Please enter your name.</p>
-              </div>
-              <div class="field">
-                <label for="f-email">Email</label>
-                <input id="f-email" name="email" type="email" autocomplete="email">
-                <p class="err" data-err-for="f-email">Please enter a valid email address.</p>
-              </div>
-            </div>
-
-            <div class="row-2">
-              <div class="field">
-                <label for="f-phone">Phone</label>
-                <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-              </div>
-              <div class="field">
-                <label for="f-city">City</label>
-                <input id="f-city" name="city" type="text" autocomplete="address-level2">
-                <p class="err" data-err-for="f-city">Please enter your city.</p>
-              </div>
-            </div>
-
-            <div class="field" data-only="provider">
-              <label for="f-system">Systems you use</label>
-              <input id="f-system" name="system" type="text" placeholder="EHR, practice-management, lab or scheduling software">
-            </div>
-
-            <fieldset class="field checks" data-only="provider">
-              <legend>What are you interested in?</legend>
-              <label><input type="checkbox" name="interest[]" value="Healthcare research"> Healthcare research</label>
-              <label><input type="checkbox" name="interest[]" value="Website or patient app"> Website or patient app</label>
-              <label><input type="checkbox" name="interest[]" value="Workflow automation"> Workflow automation</label>
-              <label><input type="checkbox" name="interest[]" value="Analytics dashboards"> Analytics dashboards</label>
-              <label><input type="checkbox" name="interest[]" value="Analytics intelligence"> Analytics intelligence</label>
-              <label><input type="checkbox" name="interest[]" value="Systems integration"> Systems integration</label>
-              <label><input type="checkbox" name="interest[]" value="Not sure yet"> Not sure yet</label>
-            </fieldset>
-
-            <div class="field" data-only="patient">
-              <label for="f-yourprov">Which provider do you use?</label>
-              <input id="f-yourprov" name="yourprovider" type="text" placeholder="If you know the name">
-            </div>
-
-            <div class="field">
-              <label for="f-msg">Anything else?</label>
-              <textarea id="f-msg" name="message" placeholder="The question you're trying to answer, the task that takes your staff the most time, or whatever matters most to you."></textarea>
-            </div>
-
-            <button type="submit" class="btn">Send enquiry</button>
-            <p class="sent" id="sent" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-
-      <div>
-        <h3 class="h3" style="margin-bottom:8px">Direct</h3>
-        <div class="contact-list">
-          <div class="contact-item"><span class="label">Email</span>
-            <a id="c-email" href="mailto:contact@aycit.org">contact@aycit.org</a></div>
-          <div class="contact-item"><span class="label">Hours</span>
-            <span id="c-hours">Mon–Fri, 9:00–6:00 · Sat, 10:00–2:00</span></div>
-          <div class="contact-item"><span class="label">Serving</span>
-            <span id="c-serving">Research, software and analytics: remote, wherever you are</span></div>
-        </div>
-        <p class="body-copy" style="margin-top:20px;font-size:14.5px">It helps to know your patient volume, the systems you use, and the one problem that costs your staff the most time. For a research engagement: the question, who needs the answer, and any deadline. That is most of what determines the quote.</p>
-      </div>
-
+      <h2>Start with a question. We'll bring the evidence, then the working software.</h2>
+      <a href="/contact/" class="btn">Talk to us</a>
     </div>
   </div>
 
@@ -1056,7 +250,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=202612181739"></script>
-<script src="analytics.js?v=202612181739"></script>
+<script src="/site.js?v=202612211009"></script>
+<script src="/analytics.js?v=202612211009"></script>
 </body>
 </html>

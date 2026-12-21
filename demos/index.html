@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Software &amp; Analytics Demos | AYC IT Healthcare</title>
+<meta name="description" content="Explore healthcare workflow automation, dashboards and intelligence through interactive demos using synthetic sample data.">
+<meta name="theme-color" content="#2D5D55">
+
+<link rel="canonical" href="https://aycit.org/demos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AYC IT Healthcare">
+<meta property="og:url" content="https://aycit.org/demos/">
+<meta property="og:title" content="Healthcare Software &amp; Analytics Demos | AYC IT Healthcare">
+<meta property="og:description" content="Explore healthcare workflow automation, dashboards and intelligence through interactive demos using synthetic sample data.">
+<meta property="og:image" content="https://aycit.org/assets/og-demos.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AYC IT Healthcare: Healthcare software &amp; analytics demos. Illustrative analytics dashboard.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Healthcare Software &amp; Analytics Demos | AYC IT Healthcare">
+<meta name="twitter:description" content="Explore healthcare workflow automation, dashboards and intelligence through interactive demos using synthetic sample data.">
+<meta name="twitter:image" content="https://aycit.org/assets/og-demos.png">
+<meta name="twitter:image:alt" content="AYC IT Healthcare: Healthcare software &amp; analytics demos. Illustrative analytics dashboard.">
+
+<link rel="icon" href="/assets/favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=202612211009">
+</head>
+<body>
+
+<a class="sr-only skip" href="#main">Skip to content</a>
+
+<!-- Reusable icon definitions -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l5 5L19 7" fill="none" stroke="currentColor" stroke-width="3.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-research" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12.5 20.5H5.5A1.5 1.5 0 0 1 4 19V4.5A1.5 1.5 0 0 1 5.5 3h8.5l3.5 3.5V10"/><path d="M7.5 8h6M7.5 11.5h3.5"/>
+        <circle cx="15.5" cy="15.5" r="3.2"/><path d="m17.9 17.9 2.6 2.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>
+      </g>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.6h3"/>
+      </g>
+    </symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 9.5a8.5 8.5 0 0 1 14.2-3.6M20.5 14.5a8.5 8.5 0 0 1-14.2 3.6"/>
+        <path d="M3.5 4.5v5h5M20.5 19.5v-5h-5"/>
+      </g>
+    </symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.8 21.2 19.5H2.8z"/><path d="M12 10v4"/>
+      </g>
+      <circle cx="12" cy="16.7" r=".95" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <rect x="2.5" y="7.5" width="19" height="9" rx="4.5" transform="rotate(-45 12 12)"/>
+        <path d="M8.5 8.5 15.5 15.5"/>
+      </g>
+    </symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="3.5" width="7.5" height="5.5" rx="1.6"/><rect x="14" y="15" width="7.5" height="5.5" rx="1.6"/>
+        <path d="M6.2 9v4.6a2 2 0 0 0 2 2H14"/><path d="M11.6 13.2 14 15.6l-2.4 2.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 20.5h17"/><path d="M6.5 17v-5M11 17V6.5M15.5 17v-3.5M20 17V9"/>
+      </g>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 18.5 8.5 13l3.5 3 6.5-7.5"/><path d="M18.5 2.8v4.4M16.3 5h4.4"/>
+      </g>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/>
+        <path d="M12 3.5c2.5 2.4 3.7 5.2 3.7 8.5s-1.2 6.1-3.7 8.5c-2.5-2.4-3.7-5.2-3.7-8.5S9.5 5.9 12 3.5z"/>
+      </g>
+    </symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 20.5V6.5h15v14M2.5 20.5h19"/><path d="M12 8.8v5M9.5 11.3h5"/><path d="M10 20.5v-3.2h4v3.2"/>
+      </g>
+    </symbol>
+    <symbol id="i-steth" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 3.5H4v5a5 5 0 0 0 10 0v-5h-1"/><path d="M9 13.5v1.5a5.5 5.5 0 0 0 11 0v-2"/><circle cx="20" cy="11" r="2"/>
+      </g>
+    </symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24">
+      <path d="M12 6.2c-1.7-1.6-5.6-2.3-6.9.4-1 2.1-.2 4.6.5 6.6.6 1.8.7 3.6 1.3 5.4.4 1.2 1.9 1.2 2.2 0l.9-3.6c.3-1.1 1.6-1.1 1.9 0l.9 3.6c.3 1.2 1.8 1.2 2.2 0 .6-1.8.7-3.6 1.3-5.4.7-2 1.5-4.5.5-6.6-1.3-2.7-5.2-2-6.9-.4z"
+            fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4.5h10.5A1.5 1.5 0 0 1 16 6v6.5a1.5 1.5 0 0 1-1.5 1.5H9l-4 3v-3H4a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 4 4.5z"/>
+        <path d="M16 9h3.5A1.5 1.5 0 0 1 21 10.5V16a1.5 1.5 0 0 1-1.5 1.5h-1V20L15 17.5h-3"/>
+      </g>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <a class="mark" href="/">
+    <span class="mark-chip"><img src="/assets/ayc-mark.png" alt="" width="23" height="23"></span>
+    <span class="mark-text">AYC IT <span>Healthcare</span></span>
+  </a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="/" data-nav="home">Overview</a>
+    <a href="/services/" data-nav="services">Services</a>
+    <a href="/industries/" data-nav="industries">Industries</a>
+    <a href="/demos/" data-nav="demos" class="on" aria-current="page">Demos</a>
+    <a href="/meridian/" data-nav="meridian">Meridian</a>
+    <a href="/equinox/" data-nav="equinox">Equinox</a>
+    <a href="/contact/" data-nav="partner">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+
+
+<!-- ============ LIVE DEMOS — AUTOMATION, DASHBOARD, INTELLIGENCE ============ -->
+     
+<section class="sheet on" id="sheet-demos" data-sheet="demos">
+<div class="col">
+
+  <div class="block" data-sec="0" style="padding-top:56px">
+    <p class="label" style="margin-bottom:18px">AYC-004 &nbsp;·&nbsp; Live demos</p>
+    <h1 class="h1 h1-sheet">Automation, dashboards and intelligence. All three are running.</h1>
+    <p class="lede">Pick a type of practice and every demo on this page re-seeds with figures shaped like it. Switch an automation step off and the hours saved fall. Act on a flagged appointment and the expected empty slots drop. Every number here is synthetic sample data — no real patients, no real organizations.</p>
+  </div>
+
+  <!-- One filter row scopes all three demos below it. -->
+  <div class="demo-filter" id="specBar">
+    <span class="label">Practice</span>
+    <div class="seg seg-spec" role="radiogroup" aria-label="Type of practice">
+      <button type="button" class="on" data-spec="clinic" role="radio" aria-checked="true">Clinic</button>
+      <button type="button" data-spec="hospital" role="radio" aria-checked="false">Hospital</button>
+      <button type="button" data-spec="dental" role="radio" aria-checked="false">Dental</button>
+      <button type="button" data-spec="therapy" role="radio" aria-checked="false">Therapy</button>
+    </div>
+    <span class="demo-filter-note" id="specNote">—</span>
+  </div>
+
+  <!-- ---- DEMO A: workflow automation ---- -->
+  <div class="block rv" data-sec="1" id="demo-wf">
+    <div class="block-head"><span class="label">A &nbsp;/&nbsp; Workflow automation</span><span class="rule-line"></span></div>
+
+    <div class="demo">
+      <div class="demo-bar">
+        <span class="dot"></span>
+        <span class="label">AYC IT &nbsp;·&nbsp; Workflow</span>
+        <span class="synth">Synthetic data</span>
+        <span class="demo-hint">Switch a step off, then run a sample patient</span>
+      </div>
+      <div class="demo-body">
+        <div class="demo-head">
+          <div class="date" id="wfTrigger">—</div>
+          <h2 id="wfTitle">—</h2>
+        </div>
+
+        <div class="wf-grid">
+          <ol class="wf-steps" id="wfSteps" aria-label="Automation steps"></ol>
+
+          <div class="side">
+            <div class="tiles tiles-2">
+              <div class="tile accent">
+                <div class="tile-l">Staff hours saved / week</div>
+                <div class="tile-n" id="wfHours">—</div>
+                <div class="tile-s" id="wfHoursS">—</div>
+              </div>
+              <div class="tile">
+                <div class="tile-l">Steps automated</div>
+                <div class="tile-n" id="wfCount">—</div>
+                <div class="tile-s" id="wfCountS">—</div>
+              </div>
+            </div>
+            <p class="wf-assume" id="wfAssume"></p>
+            <button class="btn" id="wfRun" type="button">Run with a sample patient</button>
+            <ol class="wf-log" id="wfLog" aria-live="polite" aria-label="Run log"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- DEMO B: analytics dashboard ---- -->
+  <div class="block rv" data-sec="2" id="demo-db">
+    <div class="block-head"><span class="label">B &nbsp;/&nbsp; Analytics dashboard</span><span class="rule-line"></span></div>
+
+    <div class="demo">
+      <div class="demo-bar">
+        <span class="dot"></span>
+        <span class="label">AYC IT &nbsp;·&nbsp; Dashboard</span>
+        <span class="synth">Synthetic data</span>
+        <span class="demo-hint">Hover or tab through a chart for exact figures</span>
+      </div>
+      <div class="demo-body">
+        <div class="demo-head dash-head">
+          <div>
+            <div class="date" id="dbOrg">—</div>
+            <h2>Operations overview</h2>
+          </div>
+          <div class="seg seg-sm" role="radiogroup" aria-label="Date range">
+            <button type="button" class="on" data-range="28" role="radio" aria-checked="true">Last 4 weeks</button>
+            <button type="button" data-range="91" role="radio" aria-checked="false">Last 13 weeks</button>
+          </div>
+        </div>
+
+        <div class="tiles kpis" id="dbKpis"></div>
+
+        <div class="dash-grid">
+          <figure class="viz">
+            <figcaption><span class="viz-t" id="dbVolT">—</span><span class="viz-s" id="dbVolS">—</span></figcaption>
+            <div class="viz-plot" id="dbVol"></div>
+          </figure>
+          <figure class="viz">
+            <figcaption><span class="viz-t" id="dbRateT">—</span><span class="viz-s" id="dbRateS">—</span></figcaption>
+            <div class="viz-plot" id="dbRate"></div>
+          </figure>
+        </div>
+
+        <div class="panel brk">
+          <h3 id="dbBrkT">—</h3>
+          <div class="brk-wrap"><table class="brk-table" id="dbBrk"></table></div>
+        </div>
+
+        <details class="viz-table">
+          <summary>View the chart data as a table</summary>
+          <div class="brk-wrap" id="dbTable"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- DEMO C: analytics intelligence ---- -->
+  <div class="block rv" data-sec="3" id="demo-ai">
+    <div class="block-head"><span class="label">C &nbsp;/&nbsp; Analytics intelligence</span><span class="rule-line"></span></div>
+
+    <div class="demo">
+      <div class="demo-bar">
+        <span class="dot"></span>
+        <span class="label">AYC IT &nbsp;·&nbsp; Intelligence</span>
+        <span class="synth">Synthetic data</span>
+        <span class="demo-hint" id="aiHint">Act on a flagged appointment</span>
+      </div>
+      <div class="demo-body">
+        <div class="demo-head">
+          <div class="date" id="aiDate">—</div>
+          <h2>What is likely to happen next</h2>
+        </div>
+
+        <div class="tiles">
+          <div class="tile warm">
+            <div class="tile-l">Expected empty slots</div>
+            <div class="tile-n" id="aiExp">—</div>
+            <div class="tile-s" id="aiExpS">tomorrow</div>
+          </div>
+          <div class="tile">
+            <div class="tile-l">High-risk appointments</div>
+            <div class="tile-n" id="aiHigh">—</div>
+            <div class="tile-s">risk of 40% or more</div>
+          </div>
+          <div class="tile">
+            <div class="tile-l">Backups on standby</div>
+            <div class="tile-n" id="aiWait">0</div>
+            <div class="tile-s">from the waitlist</div>
+          </div>
+        </div>
+
+        <div class="ai-grid">
+          <div>
+            <h3 class="sub-h">Tomorrow's schedule, scored</h3>
+            <div id="aiList"></div>
+            <p class="wf-assume">The score is a model's estimate of how likely each appointment is to go unfilled. It is trained on a practice's own appointment history: lead time, past attendance, whether the reminder was confirmed, distance and day of week. In this demo the scores are fixed sample values.</p>
+          </div>
+          <div class="side">
+            <h3>Flagged this week</h3>
+            <div class="notes" id="aiAlerts"></div>
+          </div>
+        </div>
+
+        <figure class="viz viz-wide">
+          <figcaption><span class="viz-t" id="fcT">—</span><span class="viz-s" id="fcS">—</span></figcaption>
+          <div class="viz-legend" aria-hidden="true">
+            <span><i class="key-line"></i>Actual</span>
+            <span><i class="key-line key-fc"></i>Forecast</span>
+            <span><i class="key-band"></i>80% range</span>
+          </div>
+          <div class="viz-plot" id="aiFc"></div>
+        </figure>
+
+        <details class="viz-table">
+          <summary>View the forecast as a table</summary>
+          <div class="brk-wrap" id="aiTable"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="block rv" data-sec="4">
+    <div class="cta-band">
+      <h2>Want to see these on your own numbers?</h2>
+      <a href="/contact/" class="btn">Ask for a walkthrough</a>
+    </div>
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="labelblock">
+    <div class="lb"><span class="label">Company</span><span class="lb-val"><strong>AYC IT HEALTHCARE</strong></span></div>
+    <div class="lb"><span class="label">Section</span><span class="lb-val" id="lbTitle">LIVE DEMOS</span></div>
+    <div class="lb"><span class="label">Ref</span><span class="lb-val" id="lbNo">AYC-004</span></div>
+    <div class="lb"><span class="label">Issued</span><span class="lb-val" id="lbDate">—</span></div>
+  </div>
+  <div class="colophon">
+    <span class="label">© <span id="yr">2026</span> AYC IT Healthcare · Healthcare research &amp; technical development · Meridian and Equinox are AYC IT products</span>
+    <span class="label">Prototype · demos use synthetic sample data</span>
+    <span class="label"><a href="/equinox/privacy/">Equinox privacy</a> · <a href="/equinox/health-data/">Consumer health data</a></span>
+  </div>
+</footer>
+
+<script src="/site.js?v=202612211009"></script>
+<script src="/analytics.js?v=202612211009"></script>
+</body>
+</html>

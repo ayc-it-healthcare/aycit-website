@@ -925,8 +925,8 @@
     ai.alerts.forEach(function(a){
       var n = document.createElement('div');
       n.className = 'note alert';
-      n.innerHTML = '<h4><svg aria-hidden="true"><use href="#i-warn"/></svg><span></span></h4><p></p>';
-      $('h4 span', n).textContent = a[0];
+      n.innerHTML = '<h3><svg aria-hidden="true"><use href="#i-warn"/></svg><span></span></h3><p></p>';
+      $('h3 span', n).textContent = a[0];
       $('p', n).textContent = a[1];
       alerts.appendChild(n);
     });
@@ -1036,16 +1036,13 @@
     });
   });
 
-  /* "Try the hospital demo" and friends on the industries page */
-  document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('[data-preset]');
-    if(a) setSpec(a.getAttribute('data-preset'));
-  });
-
   register($('#dbVol'),  dbRender);
   register($('#dbRate'), dbRender);
   register($('#aiFc'),   fcRender);
 
-  setSpec(spec);
+  /* "Try the hospital demo" and friends on the industries page link to
+     /demos/#hospital, so the page opens on that specialty. */
+  var asked = location.hash.slice(1);
+  setSpec(Object.prototype.hasOwnProperty.call(SPECS, asked) ? asked : spec);
 
 })();

@@ -57,6 +57,60 @@
   var $  = function(s, r){ return (r || document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* LEGACY HASH REDIRECTS */
+
+var LEGACY_ROUTES = {
+  home: '/',
+  services: '/services/',
+  industries: '/industries/',
+  demos: '/demos/',
+  meridian: '/meridian/',
+  equinox: '/equinox/',
+  partner: '/contact/',
+  pharmacy: '/industries/#ind-pharmacy',
+  gap: '/industries/#ind-pharmacy',
+  coverage: '/industries/#ind-pharmacy'
+};
+
+function redirectLegacyHash() {
+  /* Only redirect legacy URLs from the homepage. */
+  if (window.location.pathname !== '/') {
+    return false;
+  }
+
+  var hash = window.location.hash.slice(1);
+
+  if (!Object.prototype.hasOwnProperty.call(LEGACY_ROUTES, hash)) {
+    return false;
+  }
+
+  var destination = new URL(
+    LEGACY_ROUTES[hash],
+    window.location.origin
+  );
+
+  /* Preserve existing query parameters. */
+  destination.search = window.location.search;
+
+  window.location.replace(destination.href);
+
+  return true;
+}
+
+if (redirectLegacyHash()) {
+  return;
+}
+
+window.addEventListener('hashchange', redirectLegacyHash);
+
+  /* Detect standalone pages */
+var sheets = $$('.sheet');
+var standalonePage = sheets.length === 1;
+
+var currentPage = standalonePage
+  ? sheets[0].dataset.sheet
+  : null;
+
   var navEl   = $('#nav'),
       burger  = $('#burger'),
       lbTitle = $('#lbTitle'),
@@ -91,8 +145,11 @@
   $('#lbDate').textContent = now.toLocaleDateString('en-US', {year:'numeric', month:'2-digit', day:'2-digit'});
   var mDate = $('#mDate');
   if(mDate) mDate.textContent = now.toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
-  $('#refNo').textContent  = 'Ref ' + String(now.getFullYear()).slice(2) + '-' +
-                             String(Math.floor(Math.random() * 899) + 100);
+  var refNo = $('#refNo');
+  if(refNo){
+    refNo.textContent = 'Ref ' + String(now.getFullYear()).slice(2) + '-' +
+                      String(Math.floor(Math.random() * 899) + 100);
+}
 
   /* Meridian refill dates count forward from today, so the demo never
      shows a due date that has already passed. data-due is the days of
@@ -109,38 +166,56 @@
   var io = null;
   var landAt = null;   /* block to scroll to once the sheet is on */
 
-  function show(name){
-    if(ALIASES[name]){ landAt = ALIASES[name][1]; name = ALIASES[name][0]; }
-    if(!SECTIONS[name]) name = 'home';
+function show(name){
 
-    $$('.sheet').forEach(function(s){
-      s.classList.toggle('on', s.dataset.sheet === name);
-    });
-    $$('.nav a').forEach(function(a){
-      var on = a.dataset.nav === name;
-      a.classList.toggle('on', on);
-      if(on) a.setAttribute('aria-current', 'page');
-      else   a.removeAttribute('aria-current');
-    });
-
-    lbTitle.textContent = SECTIONS[name].title;
-    lbNo.textContent    = SECTIONS[name].no;
-    document.title      = 'AYC IT Healthcare — ' + SECTIONS[name].doc;
-
-    navEl.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-    window.scrollTo(0, 0);
-
-    var sheet = document.getElementById('sheet-' + name);
-    bind(sheet);
-    focusSheet(sheet);
-
-    if(landAt){
-      var target = document.getElementById(landAt);
-      landAt = null;
-      if(target) land(target);
-    }
+  if(standalonePage){
+    name = currentPage;
   }
+
+  if(ALIASES[name]){
+    landAt = ALIASES[name][1];
+    name = ALIASES[name][0];
+  }
+
+  if(!SECTIONS[name]) name = 'home';
+
+  var sheet = document.getElementById('sheet-' + name);
+
+  if(!sheet) return;
+
+  $$('.sheet').forEach(function(s){
+    s.classList.toggle('on', s.dataset.sheet === name);
+  });
+
+  $$('.nav a').forEach(function(a){
+    var on = a.dataset.nav === name;
+    a.classList.toggle('on', on);
+
+    if(on) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+
+  if(lbTitle) lbTitle.textContent = SECTIONS[name].title;
+  if(lbNo) lbNo.textContent = SECTIONS[name].no;
+
+  if(!standalonePage){
+    document.title = 'AYC IT Healthcare — ' + SECTIONS[name].doc;
+    window.scrollTo(0, 0);
+  }
+
+  if(navEl) navEl.classList.remove('open');
+  if(burger) burger.setAttribute('aria-expanded', 'false');
+
+  bind(sheet);
+  focusSheet(sheet);
+
+  if(landAt){
+    var target = document.getElementById(landAt);
+    landAt = null;
+
+    if(target) land(target);
+  }
+}
 
   /* Reveal the block first so its entrance offset doesn't shift it
      after we arrive, and land again once the web fonts have loaded,
@@ -163,6 +238,8 @@
      service card's "Try the dashboard demo" opens #demos at Demo B. If
      the sheet is already on, the hash won't change, so scroll directly. */
   document.addEventListener('click', function(e){
+    if(standalonePage) return;
+
     var a = e.target.closest && e.target.closest('a[data-at]');
     if(!a) return;
     var hash = a.getAttribute('href');
@@ -184,6 +261,8 @@
      focuses the current sheet's heading; routed, "#main" would open the
      overview. */
   document.addEventListener('click', function(e){
+    if(standalonePage) return;
+
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if(!a || a.hasAttribute('data-at') || a.hasAttribute('data-jump')) return;
     if(a.classList.contains('skip')){
@@ -890,7 +969,7 @@
 
     if(!window.fetch || !window.FormData){ degrade(); return; }
 
-    fetch('contact.php', {method:'POST', body:fd})
+    fetch('/contact.php', {method:'POST', body:fd})
       .then(function(r){
         return r.json().then(
           function(d){ return {status:r.status, data:d}; },
@@ -949,15 +1028,22 @@
   }
 
   /* ============================================================
-     BOOT
-     ============================================================ */
-  renderDoses();   /* Equinox: draws the schedule, the tiles and the care team view */
+   BOOT
+   ============================================================ */
 
-  window.addEventListener('hashchange', function(){
-    show(location.hash.replace('#', ''));
-  });
+/* BOOT */
 
-  show(location.hash.replace('#', '') || 'home');
-  focusSheet.armed = true;   /* don't steal focus on first paint */
+renderDoses();   /* Equinox initialization */
+
+show(currentPage);
+
+/* Handle direct links to section anchors */
+var target = document.getElementById(location.hash.slice(1));
+
+if(target){
+  land(target);
+}
+
+focusSheet.armed = true;   /* Don't steal focus on first paint */
 
 })();

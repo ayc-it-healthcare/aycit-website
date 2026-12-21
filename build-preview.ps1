@@ -22,6 +22,11 @@
    extractor turns into file names like "assets\favicon.png".
    ============================================================ #>
 $ErrorActionPreference = 'Stop'
+
+# The site is seven pages with root-absolute links (/style.css, /services/) since December 2026, so a
+# copy under /preview/ would load the live stylesheet and link to the live pages.
+throw 'build-preview.ps1 only knows the old one-page site. Preview locally instead: node serve.mjs'
+
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
