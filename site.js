@@ -33,7 +33,6 @@
   var CONTACT = {
     email:     'contact@aycit.org',
     hours:     'Mon–Fri, 9:00–6:00 · Sat, 10:00–2:00',
-    /* TODO: confirm with founders — where software clients can be served from */
     serving:   'Research, software and analytics: remote, wherever you are'
   };
 
