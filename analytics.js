@@ -925,8 +925,8 @@
     ai.alerts.forEach(function(a){
       var n = document.createElement('div');
       n.className = 'note alert';
-      n.innerHTML = '<h3><svg aria-hidden="true"><use href="#i-warn"/></svg><span></span></h3><p></p>';
-      $('h3 span', n).textContent = a[0];
+      n.innerHTML = '<h5><svg aria-hidden="true"><use href="#i-warn"/></svg><span></span></h5><p></p>';
+      $('h5 span', n).textContent = a[0];
       $('p', n).textContent = a[1];
       alerts.appendChild(n);
     });

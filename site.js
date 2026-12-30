@@ -2,8 +2,7 @@
    AYC IT HEALTHCARE — router and product demos
 
    The site is one document. Each <section class="sheet"> is a
-   page; the hash selects which one is on, and the label block
-   in the footer updates to match.
+   page; the hash selects which one is on.
 
    The Meridian and Equinox demos are real: the field switcher
    redraws the storefront from MERIDIAN_FIELDS, and marking a dose
@@ -37,13 +36,13 @@
   };
 
   var SECTIONS = {
-    home:       {title:'OVERVIEW',   no:'AYC-001', doc:'Healthcare research & technical development'},
-    services:   {title:'SERVICES',   no:'AYC-002', doc:'Services'},
-    industries: {title:'INDUSTRIES', no:'AYC-003', doc:'Industries'},
-    demos:      {title:'LIVE DEMOS', no:'AYC-004', doc:'Live demos'},
-    meridian:   {title:'MERIDIAN',   no:'AYC-005', doc:'Meridian'},
-    equinox:    {title:'EQUINOX',    no:'AYC-006', doc:'Equinox'},
-    partner:    {title:'CONTACT',    no:'AYC-007', doc:'Contact'}
+    home:       {doc:'Healthcare research & technical development'},
+    services:   {doc:'Services'},
+    industries: {doc:'Industries'},
+    demos:      {doc:'Live demos'},
+    meridian:   {doc:'Meridian'},
+    equinox:    {doc:'Equinox'},
+    partner:    {doc:'Contact'}
   };
 
   /* hash -> [sheet, id of the block to land on] */
@@ -111,9 +110,7 @@ var currentPage = standalonePage
   : null;
 
   var navEl   = $('#nav'),
-      burger  = $('#burger'),
-      lbTitle = $('#lbTitle'),
-      lbNo    = $('#lbNo');
+      burger  = $('#burger');
 
   /* Chrome restores the previous scroll offset on reload, which lands
      mid-page and fights the router's scrollTo(0,0). We place the page
@@ -141,7 +138,6 @@ var currentPage = standalonePage
   /* ---------- stamps ---------- */
   var now = new Date();
   $('#yr').textContent = now.getFullYear();
-  $('#lbDate').textContent = now.toLocaleDateString('en-US', {year:'numeric', month:'2-digit', day:'2-digit'});
   var mDate = $('#mDate');
   if(mDate) mDate.textContent = now.toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
   var refNo = $('#refNo');
@@ -193,9 +189,6 @@ function show(name){
     if(on) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
-
-  if(lbTitle) lbTitle.textContent = SECTIONS[name].title;
-  if(lbNo) lbNo.textContent = SECTIONS[name].no;
 
   if(!standalonePage){
     document.title = 'AYC IT Healthcare — ' + SECTIONS[name].doc;
@@ -896,7 +889,7 @@ function show(name){
     $$('button[data-aud]').forEach(function(b){
       var on = b.getAttribute('data-aud') === audience;
       b.classList.toggle('on', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
@@ -908,6 +901,11 @@ function show(name){
     });
   });
   applyAudience();
+
+  /* An error clears as soon as the visitor starts fixing the field. */
+  if(form) form.addEventListener('input', function(e){
+    if(e.target.getAttribute('aria-invalid') === 'true') markError(e.target, false);
+  });
 
   function markError(el, bad){
     el.setAttribute('aria-invalid', bad ? 'true' : 'false');
@@ -1020,7 +1018,7 @@ function show(name){
         submitEnquiry();
       } else {
         sent.className = 'sent bad on';
-        sent.textContent = 'Please complete the highlighted fields.';
+        sent.textContent = 'Nothing was sent yet. Please fix the fields marked above.';
         if(first) first.focus();
       }
     });

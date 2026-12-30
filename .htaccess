@@ -8,6 +8,8 @@
 
 Options -Indexes
 DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType font/woff2 .woff2
 
 # ---- Force HTTPS -------------------------------------------
 # Domain moved from ayc.it.com to aycit.org on 2026-09-26. Confirm the
@@ -26,13 +28,14 @@ DirectoryIndex index.html
 </IfModule>
 
 # ---- Caching -----------------------------------------------
-# The HTML is the router for the whole site, so it must not be
-# cached or a stale copy keeps serving old sections.
+# HTML is always revalidated, so a new deploy shows at once. CSS and JS
+# carry a ?v= stamp from build-live.ps1.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/html              "access plus 0 seconds"
   ExpiresByType text/css               "access plus 7 days"
   ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType font/woff2             "access plus 1 year"
   ExpiresByType image/svg+xml          "access plus 30 days"
   ExpiresByType image/png              "access plus 30 days"
   ExpiresByType image/jpeg             "access plus 30 days"
