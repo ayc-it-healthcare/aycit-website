@@ -14,7 +14,7 @@
        gets the new page with last week's stylesheet and router.
      - every sitemap.xml entry gets today's date as its lastmod
    The pages are listed in $pages: a new page goes there and in
-   sitemap.xml.
+   sitemap.xml (404.html is the exception: noindex, not in the sitemap).
    serve.mjs and the two build scripts stay out.
 
    Entries are written with forward slashes. Compress-Archive in
@@ -33,7 +33,7 @@ $utf8  = New-Object System.Text.UTF8Encoding($false)
 
 # ---- the pages, with cache-busting stamps -----------------------
 $pages = 'index.html', 'services/index.html', 'industries/index.html', 'demos/index.html',
-         'meridian/index.html', 'equinox/index.html', 'contact/index.html'
+         'meridian/index.html', 'equinox/index.html', 'contact/index.html', '404.html'
 $html = [ordered]@{}
 foreach ($page in $pages) {
   $text = [IO.File]::ReadAllText((Join-Path $src $page), $utf8)
@@ -68,6 +68,7 @@ try {
   Add-Text 'sitemap.xml' $sitemap
   foreach ($f in '.htaccess', 'robots.txt', 'app-ads.txt', 'style.css', 'site.js', 'analytics.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
   Get-ChildItem (Join-Path $src 'assets') -File | ForEach-Object { Add-File ('assets/' + $_.Name) $_.FullName }
+  Get-ChildItem (Join-Path $src 'assets\fonts') -File | ForEach-Object { Add-File ('assets/fonts/' + $_.Name) $_.FullName }
   # aycit.org/links: the bio-link page. noindex, not in the sitemap, not linked from the site.
   foreach ($f in 'index.html', '.htaccess') { Add-File ('links/' + $f) (Join-Path $src "links\$f") }
   # aycit.org/equinox/...: the Equinox app's privacy policy, terms, cookies, health data notice, support

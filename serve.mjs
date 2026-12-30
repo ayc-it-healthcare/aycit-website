@@ -31,6 +31,7 @@ const TYPES = {
   '.png':  'image/png',
   '.jpg':  'image/jpeg',
   '.svg':  'image/svg+xml',
+  '.woff2': 'font/woff2',
   '.ico':  'image/x-icon',
   '.txt':  'text/plain; charset=utf-8',
   '.xml':  'application/xml; charset=utf-8'
@@ -75,7 +76,7 @@ http.createServer(async (req, res) => {
     const info = await stat(file).catch(() => null);
     /* /links -> /links/, the way Apache's DirectorySlash does it live */
     if (info?.isDirectory()) { res.writeHead(301, { Location: url.pathname + '/' + url.search }); return res.end(); }
-    if (!info?.isFile()) return send(res, 404, 'Not found');
+    if (!info?.isFile()) return send(res, 404, await readFile(join(ROOT, '404.html')), TYPES['.html']);
 
     const type = TYPES[extname(file).toLowerCase()] || 'application/octet-stream';
     send(res, 200, req.method === 'HEAD' ? '' : await readFile(file), type);

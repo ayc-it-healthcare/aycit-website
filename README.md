@@ -9,6 +9,8 @@ The static site served at [aycit.org](https://aycit.org). Hand-written HTML, CSS
 - `build-preview.ps1` only handled the old one-page site, so it now stops with a message. Preview locally instead.
 - Equinox app pages: `equinox/privacy`, `terms`, `cookies`, `health-data`, `support` and `delete-account` are generated from the app's legal text, so don't edit them here. The App Store and the app link to them and to `/equinox/`, so those addresses can't change.
 - Bio-link page: `links/index.html` is served at aycit.org/links for the Instagram, X and TikTok bios. It is noindex, left out of the sitemap and not linked from the site. Its message form posts to `contact.php` as `form=links`.
+- Design rules (colour, type, spacing) are at the top of `style.css`. Navy fills mean "you can press this", mauve marks the start of a page, and green, amber and red are only for status.
+- `404.html` is served for missing pages (`ErrorDocument` in `.htaccess`). It is noindex and not in the sitemap.
 - Testing `contact.php`: run `php -S 127.0.0.1:8092 -d SMTP=127.0.0.1 -d smtp_port=2525 -d sendmail_from=contact@aycit.org` against a local SMTP catcher, so nothing is sent. The host runs PHP 8.2.
 
 ## Version history
@@ -31,5 +33,7 @@ Each commit is one saved version of the site, dated when that version was made. 
 | 2026-12-18 | `deploy-20261218` | Equinox app pages: privacy, terms, support and more |
 | 2026-12-21 | `deploy-20261221` | Seven real pages for search, replacing the hash router |
 | 2026-12-21 | | Source tree |
+| 2026-12-29 | `deploy-20261229` | Redesign: palette 1161, Atkinson Hyperlegible Next (self-hosted), logo-led hero, 404 page, fuller structured data |
+| 2026-12-29 | | Source tree |
 
 The bcrypt password hashes in the two preview versions are replaced with `$2y$12$REDACTED` in this repository.
