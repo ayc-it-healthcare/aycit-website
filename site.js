@@ -4,10 +4,9 @@
    The site is one document. Each <section class="sheet"> is a
    page; the hash selects which one is on.
 
-   The Meridian and Equinox demos are real: the field switcher
-   redraws the storefront from MERIDIAN_FIELDS, and marking a dose
-   taken or missed on #equinox moves the adherence figure and the
-   care team view. The demos keep their state in the page and talk
+   The Meridian demo is in meridian.js. The Equinox demo is here:
+   marking a dose taken or missed moves the adherence figure and
+   the care team view. The demos keep their state in the page and talk
    to no server. The enquiry form is the one exception: it posts
    to contact.php.
 
@@ -314,152 +313,12 @@ function show(name){
     }
   });
 
-  /* ============================================================
-     MERIDIAN DEMO A — one app, every field
-     Mirrors meridian-app/src/data/facilities.ts: the same fields,
-     storefront names, modules and labels. Change both together.
-     Each card is [title, detail, pill or null].
-     ============================================================ */
-  var MODULES = {
-    appointments: {label:'Appointments', text:'Request or change a time, with reminders before each one.'},
-    medications:  {label:'Medications',  text:"Today's doses, missed-dose reports and a barriers check-in the care team sees."},
-    refills:      {label:'Refills',      text:'Refill reminders before running out, one-tap requests, renewals sent to the prescriber.'},
-    delivery:     {label:'Delivery',     text:"Pickup or delivery from the pharmacy, with the order's status."},
-    results:      {label:'Results',      text:'Lab, imaging and exam results with a plain-language summary.'},
-    careplan:     {label:'Care plan',    text:'Daily tasks from the care team, checked off at home, plus a quick how-are-you check-in.'},
-    forms:        {label:'Forms',        text:'Intake, consent and prep forms finished before the visit, not on a clipboard.'}
-  };
-
-  var MERIDIAN_FIELDS = [
-    {key:'clinic', short:'Primary care', name:'Demo Family Clinic', type:'Clinic', accent:'#5B4B8A', soft:'#ECE9F4',
-     blurb:'Appointments, medications and refills from your clinic.',
-     modules:[['appointments'], ['medications'], ['refills']],
-     cards:[['Next appointment', 'Annual physical · Tue, 9:30 AM', 'Confirmed'],
-            ['2 of 6 doses taken today', 'Mark each dose as you take it.', null],
-            ['Refill reminder: Atorvastatin', '6 days of supply left.', 'Due soon']]},
-    {key:'hospital', short:'Hospital', name:'Demo General Hospital', type:'Hospital', accent:'#2B5C8A', soft:'#E5EDF5',
-     blurb:'Your discharge plan, results and follow-ups after a hospital stay.',
-     modules:[['appointments', 'Follow-ups'], ['results'], ['careplan', 'Discharge plan']],
-     cards:[['Next follow-up', 'Cardiology follow-up · Thu, 10:00 AM', 'Confirmed'],
-            ['2 new results', 'Echocardiogram · Basic metabolic panel', 'New'],
-            ['Discharge plan: 2 of 4 done today', 'Walk 10 minutes · Weigh yourself each morning', null]]},
-    {key:'urgent-care', short:'Urgent care', name:'Demo Urgent Care', type:'Urgent care', accent:'#A5502A', soft:'#F7EAE3',
-     blurb:'Save your spot and keep up with care after your visit.',
-     modules:[['appointments', 'Visits'], ['medications', 'After your visit']],
-     cards:[['Need to be seen today?', 'Save your spot before you leave home.', '~25 min wait'],
-            ['After your visit', 'Amoxicillin 500 mg · 2 of 3 doses today', null]]},
-    {key:'specialist', short:'Specialist', name:'Demo Heart & Vascular', type:'Specialty clinic', accent:'#8E3A4E', soft:'#F6E8EC',
-     blurb:'Appointments, test results and pre-visit forms from your specialist.',
-     modules:[['appointments'], ['results'], ['forms']],
-     cards:[['Next appointment', 'New patient consult · Mon, 2:15 PM', 'Confirmed'],
-            ['1 new result', 'Lipid panel: ready to view', 'New'],
-            ['2 forms before your visit', 'Health history · Medication list', 'To do']]},
-    {key:'behavioral-health', short:'Behavioral health', name:'Demo Behavioral Health', type:'Behavioral health', accent:'#6E4A7E', soft:'#F1EAF4',
-     blurb:'Sessions, practice between sessions and check-in forms with your therapist.',
-     modules:[['appointments', 'Sessions'], ['careplan', 'Between sessions'], ['forms']],
-     cards:[['Next session', 'Individual therapy · Wed, 5:00 PM', 'Confirmed'],
-            ['Between sessions: 1 of 3 done today', 'Breathing exercise · Sleep log · Thought record', null],
-            ['1 check-in form', 'Weekly check-in before your session', 'To do']]},
-    {key:'physical-therapy', short:'Physical therapy', name:'Demo Physical Therapy', type:'Physical therapy', accent:'#4F7A33', soft:'#EDF3E6',
-     blurb:'Your sessions and home exercise program from your physical therapist.',
-     modules:[['appointments', 'Sessions'], ['careplan', 'Exercises'], ['forms']],
-     cards:[['Next session', 'Knee rehab · Fri, 8:00 AM', 'Confirmed'],
-            ['Exercises: 2 of 4 done today', 'Quad sets · Heel slides · Straight-leg raises', null],
-            ['1 form before your visit', 'Progress questionnaire', 'To do']]},
-    {key:'dental', short:'Dental', name:'Demo Dental', type:'Dental practice', accent:'#1F6F8B', soft:'#E3F0F4',
-     blurb:'Appointments and aftercare from your dental office.',
-     modules:[['appointments'], ['medications', 'Aftercare']],
-     cards:[['Next appointment', 'Check-up and cleaning · Tue, 3:00 PM', 'Confirmed'],
-            ['Aftercare: 1 of 2 today', 'Chlorhexidine rinse · Ibuprofen as needed', null]]},
-    {key:'vision', short:'Eye care', name:'Demo Eye Care', type:'Eye care', accent:'#3C4E9A', soft:'#E8EBF6',
-     blurb:'Eye exams, your latest prescription and forms before your visit.',
-     modules:[['appointments'], ['results', 'Exam results'], ['forms']],
-     cards:[['Next appointment', 'Annual eye exam · Sat, 11:00 AM', 'Confirmed'],
-            ['Exam results ready', 'Glasses and contact lens prescription', 'New'],
-            ['1 form before your visit', 'Vision history', 'To do']]},
-    {key:'pharmacy', short:'Pharmacy', name:'Demo Pharmacy', type:'Pharmacy', accent:'#2D5D55', soft:'#E7F0ED',
-     blurb:'Doses, refills and deliveries from your pharmacy.',
-     modules:[['medications'], ['refills'], ['delivery']],
-     cards:[['2 of 6 doses taken today', 'Mark each dose as you take it.', null],
-            ['Refill reminder: Atorvastatin', '6 days of supply left.', 'Due soon'],
-            ['Delivery: out for delivery', '2 prescriptions · arriving today', 'Live']]},
-    {key:'lab-imaging', short:'Lab & imaging', name:'Demo Lab & Imaging', type:'Lab & imaging', accent:'#8A6A1F', soft:'#F5EFDF',
-     blurb:'Book a draw or a scan, follow the prep, and get your results.',
-     modules:[['appointments'], ['results'], ['forms', 'Prep & forms']],
-     cards:[['Next appointment', 'Fasting blood draw · Tue, 7:30 AM', 'Confirmed'],
-            ['Prep: fast for 8 hours', 'Water is fine. Bring your ID and the order.', 'To do'],
-            ['3 results ready', 'Complete blood count · A1c · Lipid panel', 'New']]},
-    {key:'home-health', short:'Home health', name:'Demo Home Health', type:'Home health', accent:'#2F7D5B', soft:'#E4F2EB',
-     blurb:'Nurse and therapist visits at home, your medications and your care plan.',
-     modules:[['appointments', 'Visits'], ['medications'], ['careplan', 'Care plan']],
-     cards:[['Next visit', 'Nurse visit at home · Mon, 1–3 PM', 'Confirmed'],
-            ['3 of 5 doses taken today', 'Mark each dose as you take it.', null],
-            ['Care plan: 1 of 3 done today', 'Check blood pressure · Walk with your aide', null]]}
-  ];
-
-  var mfBar = $('#mfBar'), mfGrid = $('#mfGrid');
-
   /* Builds an element with text content only: nothing here is markup. */
   function el(tag, cls, text){
     var e = document.createElement(tag);
     if(cls) e.className = cls;
     if(text !== undefined && text !== null) e.textContent = text;
     return e;
-  }
-
-  function showField(key){
-    var f = MERIDIAN_FIELDS.filter(function(x){ return x.key === key; })[0] || MERIDIAN_FIELDS[0];
-    if(!mfGrid) return;
-    mfGrid.style.setProperty('--acc', f.accent);
-    mfGrid.style.setProperty('--acc-soft', f.soft);
-    $('#mfName').textContent  = f.name;
-    $('#mfType').textContent  = f.type + ' · Sample City, CA';
-    $('#mfBlurb').textContent = f.blurb;
-
-    var cards = $('#mfCards');
-    cards.textContent = '';
-    f.cards.forEach(function(c){
-      var card = el('div', 'mf-card'), main = el('div');
-      main.appendChild(el('div', 'nm', c[0]));
-      main.appendChild(el('div', 'sub', c[1]));
-      card.appendChild(main);
-      if(c[2]) card.appendChild(el('span', 'pill', c[2]));
-      cards.appendChild(card);
-    });
-
-    var labels = f.modules.map(function(m){ return m[1] || MODULES[m[0]].label; });
-    var tabs = $('#mfTabs');
-    tabs.textContent = '';
-    ['Home'].concat(labels, ['Account']).forEach(function(t, i){
-      tabs.appendChild(el('span', i === 0 ? 'on' : '', t));
-    });
-
-    var mods = $('#mfModules');
-    mods.textContent = '';
-    f.modules.forEach(function(m, i){
-      var row = el('div', 'mf-mod');
-      row.appendChild(el('b', '', labels[i]));
-      row.appendChild(el('span', '', MODULES[m[0]].text));
-      mods.appendChild(row);
-    });
-
-    $$('button', mfBar).forEach(function(b){
-      var on = b.getAttribute('data-field') === f.key;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-checked', on ? 'true' : 'false');
-    });
-  }
-
-  if(mfBar){
-    MERIDIAN_FIELDS.forEach(function(f){
-      var b = el('button', '', f.short);
-      b.type = 'button';
-      b.setAttribute('role', 'radio');
-      b.setAttribute('data-field', f.key);
-      b.addEventListener('click', function(){ showField(f.key); });
-      mfBar.appendChild(b);
-    });
-    showField('clinic');
   }
 
   /* ============================================================
