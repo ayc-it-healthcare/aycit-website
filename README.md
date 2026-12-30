@@ -37,5 +37,7 @@ Each commit is one saved version of the site, dated when that version was made. 
 | 2026-12-29 | | Source tree |
 | 2026-12-29 | `deploy-20261229b` | Meridian page: a working phone app for each of the 11 fields (`meridian.js`) |
 | 2026-12-29 | | Source tree |
+| 2026-12-29 | `deploy-20261229d` | Privacy page (`/privacy/`); one AdSense space at the bottom of pages and `/links/`, off until `ads.js` has an ad unit |
+| 2026-12-29 | | Source tree |
 
 The bcrypt password hashes in the two preview versions are replaced with `$2y$12$REDACTED` in this repository.

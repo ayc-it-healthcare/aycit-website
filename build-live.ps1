@@ -34,7 +34,7 @@ $utf8  = New-Object System.Text.UTF8Encoding($false)
 
 # ---- the pages, with cache-busting stamps -----------------------
 $pages = 'index.html', 'services/index.html', 'industries/index.html', 'demos/index.html',
-         'meridian/index.html', 'equinox/index.html', 'contact/index.html', '404.html'
+         'meridian/index.html', 'equinox/index.html', 'contact/index.html', 'privacy/index.html', '404.html'
 $html = [ordered]@{}
 foreach ($page in $pages) {
   $text = [IO.File]::ReadAllText((Join-Path $src $page), $utf8)
@@ -43,6 +43,7 @@ foreach ($page in $pages) {
     $text = $text.Replace($needle, $needle.TrimEnd('"') + "?v=$ver`"")
   }
   $text = $text.Replace('src="/meridian.js"', "src=`"/meridian.js?v=$ver`"")   # the Meridian page only
+  $text = $text.Replace('src="/ads.js"', "src=`"/ads.js?v=$ver`"")   # the pages that can show an ad
   $html[$page] = $text
 }
 
@@ -68,11 +69,13 @@ function Add-File($name, $path) {
 try {
   foreach ($page in $pages) { Add-Text $page $html[$page] }
   Add-Text 'sitemap.xml' $sitemap
-  foreach ($f in '.htaccess', 'robots.txt', 'app-ads.txt', 'style.css', 'site.js', 'analytics.js', 'meridian.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
+  foreach ($f in '.htaccess', 'robots.txt', 'app-ads.txt', 'ads.txt', 'style.css', 'site.js', 'analytics.js', 'meridian.js', 'ads.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
   Get-ChildItem (Join-Path $src 'assets') -File | ForEach-Object { Add-File ('assets/' + $_.Name) $_.FullName }
   Get-ChildItem (Join-Path $src 'assets\fonts') -File | ForEach-Object { Add-File ('assets/fonts/' + $_.Name) $_.FullName }
   # aycit.org/links: the bio-link page. noindex, not in the sitemap, not linked from the site.
-  foreach ($f in 'index.html', '.htaccess') { Add-File ('links/' + $f) (Join-Path $src "links\$f") }
+  $links = [IO.File]::ReadAllText((Join-Path $src 'links\index.html'), $utf8)
+  Add-Text 'links/index.html' $links.Replace('src="/ads.js"', "src=`"/ads.js?v=$ver`"")
+  Add-File 'links/.htaccess' (Join-Path $src 'links\.htaccess')
   # aycit.org/equinox/...: the Equinox app's privacy policy, terms, cookies, health data notice, support
   # and account-deletion pages. Generated from equinox\legal\*.md by equinox\legal\build-legal.mjs.
   # Apple and Google link to these, so they must stay live. equinox/index.html is a normal page (above).
