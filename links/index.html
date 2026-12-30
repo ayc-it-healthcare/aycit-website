@@ -107,6 +107,15 @@
 
   footer{margin-top:auto;padding-top:48px;font-size:14px;text-align:center}
 
+  .foot-link{display:inline-block;padding:12px;text-decoration:underline;text-underline-offset:3px}
+
+  /* One ad, last thing on the page, in normal flow: it can never sit on
+     top of anything. The height is reserved, so nothing moves when it loads. */
+  .ad{width:100%;margin-top:32px;padding-top:16px;border-top:1px solid rgba(255,255,255,.28)}
+  .ad p{font-size:14px;text-align:center;margin-bottom:8px}
+  .ad ins{display:block;width:100%;height:100px;overflow:hidden}
+  .ad:has(ins[data-ad-status="unfilled"]){display:none}
+
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -156,7 +165,10 @@
     <li><a class="link" href="mailto:contact@aycit.org">Email us<span class="link-s">contact@aycit.org</span></a></li>
   </ul>
 
-  <footer>© 2026 AYC IT Healthcare</footer>
+  <footer>© 2026 AYC IT Healthcare<br><a class="foot-link" href="/privacy/">Privacy policy</a></footer>
+
+  <!-- One ad, last on the page and never over it. Off until ads.js has an ad unit. -->
+  <aside class="ad" id="ad" aria-label="Advertisement" hidden></aside>
 </main>
 
 <script>
@@ -224,6 +236,8 @@
   });
 })();
 </script>
+
+<script src="/ads.js?v=202612292242"></script>
 
 </body>
 </html>

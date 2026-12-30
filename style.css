@@ -445,6 +445,26 @@ footer{border-top:1px solid var(--rule);background:var(--ground)}
   display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap;font-size:15px;color:var(--slate);
 }
 .colophon p{border:0}
+.colophon a,.form-card .help a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.colophon a{display:inline-block;padding:10px 0;margin:-10px 0}
+.form-card .form-priv{margin-bottom:var(--s4)}
+
+/* One ad (ads.js), between the page and the footer, in normal flow: it can
+   never sit on top of anything. Its height is reserved, so nothing jumps. */
+.ad{border-top:1px solid var(--rule);padding:var(--s5) var(--pad) var(--s6)}
+.ad p{font-size:14px;color:var(--slate);text-align:center;margin-bottom:var(--s2)}
+.ad ins{display:block;width:100%;max-width:728px;height:100px;margin:0 auto;overflow:hidden}
+.ad[hidden],.ad:has(ins[data-ad-status="unfilled"]){display:none}
+
+/* privacy page */
+.policy > *{max-width:68ch}
+.policy h2{font-size:26px;font-weight:700;line-height:1.25;margin:var(--s7) 0 var(--s3)}
+.policy h2:first-child{margin-top:0}
+.policy h3{font-size:19px;font-weight:700;margin:var(--s5) 0 var(--s1)}
+.policy p + p,.policy ul + p{margin-top:var(--s4)}
+.policy ul{padding-left:22px;margin-top:var(--s3)}
+.policy li + li{margin-top:var(--s2)}
+.policy a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 .xref{margin-top:var(--s4);font-size:16px;color:var(--slate)}
 .xref a{color:var(--navy);font-weight:650;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0}
 .xref a.go{display:inline-flex;text-decoration-color:transparent}
