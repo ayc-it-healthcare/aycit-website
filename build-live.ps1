@@ -21,13 +21,14 @@
    Windows PowerShell 5.1 writes backslashes, which cPanel's
    extractor turns into file names like "assets\favicon.png".
    ============================================================ #>
+param([string]$Suffix = '')   # a second build on the same day: -Suffix b
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $src   = $PSScriptRoot
 $now   = Get-Date
-$zip   = Join-Path (Split-Path $src -Parent) ("aycit-deploy-" + $now.ToString('yyyyMMdd') + ".zip")
+$zip   = Join-Path (Split-Path $src -Parent) ("aycit-deploy-" + $now.ToString('yyyyMMdd') + $Suffix + ".zip")
 $ver   = $now.ToString('yyyyMMddHHmm')
 $utf8  = New-Object System.Text.UTF8Encoding($false)
 
@@ -41,6 +42,7 @@ foreach ($page in $pages) {
     if (-not $text.Contains($needle)) { throw "$page no longer contains $needle - update build-live.ps1" }
     $text = $text.Replace($needle, $needle.TrimEnd('"') + "?v=$ver`"")
   }
+  $text = $text.Replace('src="/meridian.js"', "src=`"/meridian.js?v=$ver`"")   # the Meridian page only
   $html[$page] = $text
 }
 
@@ -66,7 +68,7 @@ function Add-File($name, $path) {
 try {
   foreach ($page in $pages) { Add-Text $page $html[$page] }
   Add-Text 'sitemap.xml' $sitemap
-  foreach ($f in '.htaccess', 'robots.txt', 'app-ads.txt', 'style.css', 'site.js', 'analytics.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
+  foreach ($f in '.htaccess', 'robots.txt', 'app-ads.txt', 'style.css', 'site.js', 'analytics.js', 'meridian.js', 'contact.php') { Add-File $f (Join-Path $src $f) }
   Get-ChildItem (Join-Path $src 'assets') -File | ForEach-Object { Add-File ('assets/' + $_.Name) $_.FullName }
   Get-ChildItem (Join-Path $src 'assets\fonts') -File | ForEach-Object { Add-File ('assets/fonts/' + $_.Name) $_.FullName }
   # aycit.org/links: the bio-link page. noindex, not in the sitemap, not linked from the site.
